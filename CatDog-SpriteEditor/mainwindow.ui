@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1031</width>
-    <height>715</height>
+    <width>923</width>
+    <height>774</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -17,34 +17,43 @@
    <widget class="QSlider" name="fpsSlider">
     <property name="geometry">
      <rect>
-      <x>830</x>
-      <y>260</y>
+      <x>750</x>
+      <y>250</y>
       <width>160</width>
       <height>16</height>
      </rect>
     </property>
+    <property name="maximum">
+     <number>60</number>
+    </property>
     <property name="orientation">
      <enum>Qt::Horizontal</enum>
     </property>
+    <property name="tickPosition">
+     <enum>QSlider::TicksBelow</enum>
+    </property>
+    <property name="tickInterval">
+     <number>10</number>
+    </property>
    </widget>
-   <widget class="QLabel" name="canvasLabel">
+   <widget class="QLabel" name="canvas">
     <property name="geometry">
      <rect>
-      <x>200</x>
-      <y>110</y>
-      <width>581</width>
-      <height>441</height>
+      <x>150</x>
+      <y>100</y>
+      <width>575</width>
+      <height>575</height>
      </rect>
     </property>
     <property name="text">
      <string>Sprite will go here</string>
     </property>
    </widget>
-   <widget class="QLabel" name="label">
+   <widget class="QLabel" name="previewCanvas">
     <property name="geometry">
      <rect>
-      <x>840</x>
-      <y>110</y>
+      <x>760</x>
+      <y>100</y>
       <width>151</width>
       <height>131</height>
      </rect>
@@ -56,7 +65,7 @@
    <widget class="QPushButton" name="animationDisplayButton">
     <property name="geometry">
      <rect>
-      <x>850</x>
+      <x>750</x>
       <y>290</y>
       <width>111</width>
       <height>24</height>
@@ -66,30 +75,126 @@
      <string>display animation</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="brushButton">
+   <widget class="QWidget" name="horizontalLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>190</x>
-      <y>20</y>
-      <width>71</width>
-      <height>61</height>
+      <x>150</x>
+      <y>10</y>
+      <width>691</width>
+      <height>80</height>
      </rect>
     </property>
-    <property name="text">
-     <string>Brush</string>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QPushButton" name="brushButton">
+       <property name="text">
+        <string>Brush</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="eraserButton">
+       <property name="text">
+        <string>Eraser</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="mirrorPenButton">
+       <property name="text">
+        <string>Mirror Pen</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="colorChangeButton">
+       <property name="text">
+        <string>Change Color</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="verticalLayoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>30</x>
+      <y>100</y>
+      <width>111</width>
+      <height>291</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <item>
+      <widget class="QPushButton" name="addFrameButton">
+       <property name="text">
+        <string>Add</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="removeFrameButton">
+       <property name="text">
+        <string>Remove</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="duplicateFrameButton">
+       <property name="text">
+        <string>Duplicate Frame</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QComboBox" name="frameDropdown">
+    <property name="geometry">
+     <rect>
+      <x>30</x>
+      <y>410</y>
+      <width>111</width>
+      <height>24</height>
+     </rect>
     </property>
    </widget>
-   <widget class="QPushButton" name="eraserButton">
+   <widget class="QLabel" name="logo">
     <property name="geometry">
      <rect>
-      <x>310</x>
-      <y>20</y>
-      <width>71</width>
-      <height>61</height>
+      <x>10</x>
+      <y>-20</y>
+      <width>151</width>
+      <height>131</height>
      </rect>
     </property>
     <property name="text">
-     <string>Eraser</string>
+     <string>CatDog Logo (TBA)</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="onionLayer">
+    <property name="geometry">
+     <rect>
+      <x>150</x>
+      <y>100</y>
+      <width>575</width>
+      <height>575</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Sprite will go here</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="onionBox">
+    <property name="geometry">
+     <rect>
+      <x>750</x>
+      <y>330</y>
+      <width>78</width>
+      <height>22</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Onion!</string>
     </property>
    </widget>
   </widget>
@@ -98,7 +203,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1031</width>
+     <width>923</width>
      <height>21</height>
     </rect>
    </property>
