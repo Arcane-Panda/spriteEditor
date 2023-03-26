@@ -29,16 +29,20 @@ signals:
     void newButtonPressed();
     void openButtonPressed();
     void saveButtonPressed();
+
     void brushMode();
     void eraserMode();
     void mPenMode();
     void changeColorButtonPressed();
+
     void addFrameButtonPressed();
     void removeFrameButtonPressed();
     void dupFrameButtonPressed();
+
     void speedChange();
     void displayAnimMode();
     void onionMode();
+
     void changeFrame(int index);
 
 public slots:
