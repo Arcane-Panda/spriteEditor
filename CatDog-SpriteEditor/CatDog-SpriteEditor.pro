@@ -10,10 +10,12 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    spriteeditor.cpp
 
 HEADERS += \
-    mainwindow.h
+    mainwindow.h \
+    spriteeditor.h
 
 FORMS += \
     mainwindow.ui
