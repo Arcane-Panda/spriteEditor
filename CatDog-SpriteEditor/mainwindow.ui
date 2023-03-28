@@ -36,7 +36,7 @@
      <number>10</number>
     </property>
    </widget>
-   <widget class="QLabel" name="canvas">
+   <widget class="Canvas" name="canvas">
     <property name="geometry">
      <rect>
       <x>180</x>
@@ -174,11 +174,14 @@
      <string>CatDog Logo (TBA)</string>
     </property>
    </widget>
-   <widget class="QLabel" name="onionLayer">
+   <widget class="Canvas" name="onionLayer">
+    <property name="enabled">
+     <bool>true</bool>
+    </property>
     <property name="geometry">
      <rect>
-      <x>230</x>
-      <y>150</y>
+      <x>540</x>
+      <y>120</y>
       <width>575</width>
       <height>575</height>
      </rect>
@@ -242,6 +245,13 @@
    </property>
   </action>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Canvas</class>
+   <extends>QLabel</extends>
+   <header>canvas.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

@@ -16,7 +16,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e)
     ui->setupUi(this);
 
     connect(e, &SpriteEditor::updateMainCanvas, this, &MainWindow::redrawMainCanvas);
-    e->setColorOfPixel(nullptr, 0, 0);
+    connect(ui->canvas, &Canvas::canvasClicked, e, &SpriteEditor::setColorOfPixel);
 }
 
 MainWindow::~MainWindow()

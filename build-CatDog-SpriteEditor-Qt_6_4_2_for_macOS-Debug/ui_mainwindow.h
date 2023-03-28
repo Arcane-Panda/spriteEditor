@@ -24,6 +24,7 @@
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
+#include "canvas.h"
 
 QT_BEGIN_NAMESPACE
 
@@ -36,7 +37,7 @@ public:
     QAction *actionSave_2;
     QWidget *centralwidget;
     QSlider *fpsSlider;
-    QLabel *canvas;
+    Canvas *canvas;
     QLabel *previewCanvas;
     QPushButton *animationDisplayButton;
     QWidget *horizontalLayoutWidget;
@@ -52,7 +53,7 @@ public:
     QPushButton *duplicateFrameButton;
     QComboBox *frameDropdown;
     QLabel *logo;
-    QLabel *onionLayer;
+    Canvas *onionLayer;
     QCheckBox *onionBox;
     QMenuBar *menubar;
     QMenu *menuFile;
@@ -80,9 +81,9 @@ public:
         fpsSlider->setOrientation(Qt::Horizontal);
         fpsSlider->setTickPosition(QSlider::TicksBelow);
         fpsSlider->setTickInterval(10);
-        canvas = new QLabel(centralwidget);
+        canvas = new Canvas(centralwidget);
         canvas->setObjectName("canvas");
-        canvas->setGeometry(QRect(150, 100, 575, 575));
+        canvas->setGeometry(QRect(180, 100, 575, 575));
         previewCanvas = new QLabel(centralwidget);
         previewCanvas->setObjectName("previewCanvas");
         previewCanvas->setGeometry(QRect(760, 100, 151, 131));
@@ -117,7 +118,7 @@ public:
 
         verticalLayoutWidget = new QWidget(centralwidget);
         verticalLayoutWidget->setObjectName("verticalLayoutWidget");
-        verticalLayoutWidget->setGeometry(QRect(30, 100, 111, 291));
+        verticalLayoutWidget->setGeometry(QRect(30, 100, 130, 291));
         verticalLayout = new QVBoxLayout(verticalLayoutWidget);
         verticalLayout->setObjectName("verticalLayout");
         verticalLayout->setContentsMargins(0, 0, 0, 0);
@@ -143,16 +144,17 @@ public:
         logo = new QLabel(centralwidget);
         logo->setObjectName("logo");
         logo->setGeometry(QRect(10, -20, 151, 131));
-        onionLayer = new QLabel(centralwidget);
+        onionLayer = new Canvas(centralwidget);
         onionLayer->setObjectName("onionLayer");
-        onionLayer->setGeometry(QRect(150, 100, 575, 575));
+        onionLayer->setEnabled(true);
+        onionLayer->setGeometry(QRect(540, 120, 575, 575));
         onionBox = new QCheckBox(centralwidget);
         onionBox->setObjectName("onionBox");
         onionBox->setGeometry(QRect(750, 330, 78, 22));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 923, 21));
+        menubar->setGeometry(QRect(0, 0, 923, 22));
         menuFile = new QMenu(menubar);
         menuFile->setObjectName("menuFile");
         MainWindow->setMenuBar(menubar);

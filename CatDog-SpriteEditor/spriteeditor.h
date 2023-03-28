@@ -33,7 +33,7 @@ private:
 public slots:
     void save(std::string filename);
     void load(std::string filename);
-    void setColorOfPixel(QColor color, int x, int y);
+    void setColorOfPixel(QPointF);
 
 signals:
     void updatePreview(QImage* img);
