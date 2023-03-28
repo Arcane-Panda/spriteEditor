@@ -7,6 +7,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "spriteeditor.h"
 #include <string>
 #include <vector>
 
@@ -52,7 +53,7 @@ signals:
 
 public slots:
     void redrawMainCanvas(QImage* img);
-    void redrawMainCanvas(QImage* img, QImage* onion);
+    //void redrawMainCanvas(QImage* img, QImage* onion);
     void redrawPreviewCanvas(QImage* img);
     void addFrame();
     void removeFrame();

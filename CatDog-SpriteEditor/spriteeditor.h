@@ -7,6 +7,7 @@
 #include <QTimer>
 #include <string>
 using std::vector;
+using std::string;
 
 class SpriteEditor : public QObject
 {
@@ -30,12 +31,13 @@ private:
     int fps;
 
 public slots:
-    save(string filename);
-    load(string filename);
-    setColorOfPixel(QColor color, int x, int y);
+    void save(std::string filename);
+    void load(std::string filename);
+    void setColorOfPixel(QColor color, int x, int y);
 
 signals:
-    updatePreview(QImage* img);
+    void updatePreview(QImage* img);
+    void updateMainCanvas(QImage* img);
 };
 
 #endif // SPRITEEDITOR_H
