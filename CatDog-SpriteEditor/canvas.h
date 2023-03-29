@@ -11,6 +11,7 @@ public:
     Canvas(QWidget* parent);
 
     void mousePressEvent(QMouseEvent* event);
+    void mouseMoveEvent(QMouseEvent* event);
 
 signals:
     void canvasClicked(QPointF);

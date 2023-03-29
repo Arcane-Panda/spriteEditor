@@ -14,9 +14,18 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e)
     , frames()
 {
     ui->setupUi(this);
+    ui->onionLayer->setAttribute(Qt::WA_TransparentForMouseEvents);
+    ui->onionLayer->hide();
 
     connect(e, &SpriteEditor::updateMainCanvas, this, &MainWindow::redrawMainCanvas);
     connect(ui->canvas, &Canvas::canvasClicked, e, &SpriteEditor::setColorOfPixel);
+
+    // Button Connections
+    connect(ui->brushButton, &QPushButton::clicked, e, &SpriteEditor::brushMode);
+    connect(ui->eraserButton, &QPushButton::clicked, e, &SpriteEditor::eraserMode);
+
+    // Checkbox Connections
+    connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
 }
 
 MainWindow::~MainWindow()
@@ -52,6 +61,22 @@ void MainWindow::redrawMainCanvas(QImage* img)
 void MainWindow::redrawPreviewCanvas(QImage* img)
 {
     ui->previewCanvas->setPixmap(QPixmap::fromImage(*img));
+}
+
+/**
+ * @brief toggleOnionLayer Show/Hide the onion layer
+ * @param enabled
+ */
+void MainWindow::toggleOnionLayer(bool enabled)
+{
+    if (enabled)
+    {
+        ui->onionLayer->show();
+    }
+    else
+    {
+        ui->onionLayer->hide();
+    }
 }
 
 /**

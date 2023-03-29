@@ -34,6 +34,8 @@ public slots:
     void save(std::string filename);
     void load(std::string filename);
     void setColorOfPixel(QPointF);
+    void brushMode();
+    void eraserMode();
 
 signals:
     void updatePreview(QImage* img);

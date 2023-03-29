@@ -174,22 +174,6 @@
      <string>CatDog Logo (TBA)</string>
     </property>
    </widget>
-   <widget class="Canvas" name="onionLayer">
-    <property name="enabled">
-     <bool>true</bool>
-    </property>
-    <property name="geometry">
-     <rect>
-      <x>540</x>
-      <y>120</y>
-      <width>575</width>
-      <height>575</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Sprite will go here</string>
-    </property>
-   </widget>
    <widget class="QCheckBox" name="onionBox">
     <property name="geometry">
      <rect>
@@ -203,6 +187,32 @@
      <string>Onion!</string>
     </property>
    </widget>
+   <widget class="QLabel" name="onionLayer">
+    <property name="enabled">
+     <bool>true</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>180</x>
+      <y>100</y>
+      <width>575</width>
+      <height>575</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>TextLabel</string>
+    </property>
+   </widget>
+   <zorder>fpsSlider</zorder>
+   <zorder>previewCanvas</zorder>
+   <zorder>animationDisplayButton</zorder>
+   <zorder>horizontalLayoutWidget</zorder>
+   <zorder>verticalLayoutWidget</zorder>
+   <zorder>frameDropdown</zorder>
+   <zorder>logo</zorder>
+   <zorder>onionBox</zorder>
+   <zorder>canvas</zorder>
+   <zorder>onionLayer</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">

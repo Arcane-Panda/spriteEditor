@@ -23,9 +23,32 @@ void SpriteEditor::load(string filename)
 
 }
 
+void SpriteEditor::brushMode()
+{
+    currTool = SpriteEditor::BRUSH;
+}
+
+void SpriteEditor::eraserMode()
+{
+    currTool = SpriteEditor::ERASER;
+}
+
 void SpriteEditor::setColorOfPixel(QPointF mousePos)
 {
-    frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, currColor);
+    switch (currTool)
+    {
+    case BRUSH:
+        // TODO Check if inside of canvas coordinates before setPixelColor
+        frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, currColor);
+        break;
+    case ERASER:
+        // TODO Check if inside of canvas coordinates before setPixelColor
+        frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, QColor(0, 0, 0, 0)); // White, but transparent
+        break;
+    default:
+        break;
+    }
+
     //frames[currFrame].fill(currColor);
 
     QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);

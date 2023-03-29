@@ -57,6 +57,7 @@ public slots:
     void redrawPreviewCanvas(QImage* img);
     void addFrame();
     void removeFrame();
+    void toggleOnionLayer(bool);
 
 
 private:

@@ -8,3 +8,8 @@ void Canvas::mousePressEvent(QMouseEvent* event)
 {
     emit canvasClicked(event->position());
 }
+
+void Canvas::mouseMoveEvent(QMouseEvent* event)
+{
+    emit canvasClicked(event->position());
+}
