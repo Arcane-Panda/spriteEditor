@@ -10,7 +10,7 @@ SpriteEditor::SpriteEditor()
     currTool = SpriteEditor::BRUSH;
     frames = vector<QImage>();
     frames.push_back(QImage(32,32,QImage::Format_ARGB32));
-    frames[currFrame].fill(QColor(255, 255, 255, 255));
+    frames[currFrame].fill(QColor(0,0,0,0));
 }
 
 void SpriteEditor::save(string filename)
