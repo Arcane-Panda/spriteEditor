@@ -8,21 +8,26 @@
 #include "ui_mainwindow.h"
 #include "QPixmap"
 
-MainWindow::MainWindow(QWidget *parent, SpriteEditor* e)
+MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt the best name
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , frames()
 {
+    // Misc UI setup
     ui->setupUi(this);
     ui->onionLayer->setAttribute(Qt::WA_TransparentForMouseEvents);
     ui->onionLayer->hide();
+    ui->frameDropdown->addItem(QString("Frame 1"));
 
+    // Other
     connect(e, &SpriteEditor::updateMainCanvas, this, &MainWindow::redrawMainCanvas);
     connect(ui->canvas, &Canvas::canvasClicked, e, &SpriteEditor::setColorOfPixel);
+    connect(e, &SpriteEditor::addFrameToList, this, &MainWindow::addFrame);
 
     // Button Connections
     connect(ui->brushButton, &QPushButton::clicked, e, &SpriteEditor::brushMode);
     connect(ui->eraserButton, &QPushButton::clicked, e, &SpriteEditor::eraserMode);
+    connect(ui->addFrameButton, &QPushButton::clicked, e, &SpriteEditor::createNewFrame);
 
     // Checkbox Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
@@ -82,10 +87,10 @@ void MainWindow::toggleOnionLayer(bool enabled)
 /**
  * @brief addFrame Adds a frame to the frame dropdown
  */
-void MainWindow::addFrame()
+void MainWindow::addFrame(QString frameName)
 {
     // Add the new frame
-    ui->frameDropdown->addItem(QString("Frame ") +  QString::number(ui->frameDropdown->currentIndex() + 1));
+    ui->frameDropdown->addItem(frameName);
 
     // Rename all subsequent frames numerically
     int currPos = ui->frameDropdown->currentIndex();

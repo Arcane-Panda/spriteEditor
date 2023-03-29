@@ -6,8 +6,13 @@
 #include <QColor>
 #include <QTimer>
 #include <string>
+#include <iostream>
 using std::vector;
 using std::string;
+using std::cout;
+using std::endl;
+//TODO Remove debug includes
+
 
 class SpriteEditor : public QObject
 {
@@ -36,10 +41,12 @@ public slots:
     void setColorOfPixel(QPointF);
     void brushMode();
     void eraserMode();
+    void createNewFrame();
 
 signals:
     void updatePreview(QImage* img);
     void updateMainCanvas(QImage* img);
+    void addFrameToList(QString);
 };
 
 #endif // SPRITEEDITOR_H

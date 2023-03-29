@@ -33,6 +33,30 @@ void SpriteEditor::eraserMode()
     currTool = SpriteEditor::ERASER;
 }
 
+void SpriteEditor::createNewFrame()
+{
+
+    if (currFrame == (int) frames.size() - 1)
+    {
+        cout << "Last frame in list" << endl;
+        frames.push_back(QImage(32,32,QImage::Format_ARGB32));
+        currFrame++;
+        frames[currFrame].fill(QColor(0,0,0,0));
+    }
+    else
+    {
+        cout << "Added frame after current" << endl;
+        currFrame++;
+        frames.insert(frames.begin() + currFrame, QImage(32,32,QImage::Format_ARGB32));
+        frames[currFrame].fill(QColor(0,0,0,0));
+    }
+
+    QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
+    emit updateMainCanvas(&scaledFrame);
+    cout << ((int) frames.size()) << endl;
+    emit addFrameToList(QString("Frame ") +  QString::number((int) frames.size() + 1));
+}
+
 void SpriteEditor::setColorOfPixel(QPointF mousePos)
 {
     if (!((mousePos.x() >= 0 && mousePos.x() < 500) && (mousePos.y() >= height && mousePos.y() < 500 + height)))
