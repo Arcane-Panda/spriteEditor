@@ -39,11 +39,17 @@ void SpriteEditor::setColorOfPixel(QPointF mousePos)
     {
     case BRUSH:
         // TODO Check if inside of canvas coordinates before setPixelColor
-        frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, currColor);
+        if ((mousePos.x() >= 0 && mousePos.x() <= 500) && (mousePos.y() >= 0 && mousePos.y() <= 500))
+        {
+            frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, currColor);
+        }
         break;
     case ERASER:
         // TODO Check if inside of canvas coordinates before setPixelColor
-        frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, QColor(0, 0, 0, 0)); // White, but transparent
+        if ((mousePos.x() >= 0 && mousePos.x() <= 500) && (mousePos.y() >= 0 && mousePos.y() <= 500))
+        {
+            frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, QColor(0, 0, 0, 0)); // White, but transparent
+        }
         break;
     default:
         break;
