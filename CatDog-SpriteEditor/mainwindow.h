@@ -10,9 +10,12 @@
 #include "spriteeditor.h"
 #include <string>
 #include <vector>
+#include <iostream>
 
 using std::vector;
 using std::string;
+using std::cout;
+using std::endl;
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -55,7 +58,7 @@ public slots:
     void redrawMainCanvas(QImage* img);
     //void redrawMainCanvas(QImage* img, QImage* onion);
     void redrawPreviewCanvas(QImage* img);
-    void addFrame(QString);
+    void addFrame(QString frameName);
     void removeFrame();
     void toggleOnionLayer(bool);
 

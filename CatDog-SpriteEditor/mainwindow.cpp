@@ -19,18 +19,28 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     ui->onionLayer->hide();
     ui->frameDropdown->addItem(QString("Frame 1"));
 
+
+
+    QImage border(":/images/CanvasBorder.png");
+    ui->border->setPixmap(QPixmap::fromImage(border));
+    ui->border->setAttribute(Qt::WA_TransparentForMouseEvents);
+
     // Other
     connect(e, &SpriteEditor::updateMainCanvas, this, &MainWindow::redrawMainCanvas);
     connect(ui->canvas, &Canvas::canvasClicked, e, &SpriteEditor::setColorOfPixel);
     connect(e, &SpriteEditor::addFrameToList, this, &MainWindow::addFrame);
+    connect(e, &SpriteEditor::removeFrameFromList, this, &MainWindow::removeFrame);
 
     // Button Connections
     connect(ui->brushButton, &QPushButton::clicked, e, &SpriteEditor::brushMode);
     connect(ui->eraserButton, &QPushButton::clicked, e, &SpriteEditor::eraserMode);
     connect(ui->addFrameButton, &QPushButton::clicked, e, &SpriteEditor::createNewFrame);
+    connect(ui->removeFrameButton, &QPushButton::clicked, e, &SpriteEditor::deleteFrame);
 
     // Checkbox Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
+
+    connect(ui->frameDropdown, &QComboBox::currentIndexChanged, e, &SpriteEditor::frameChanged);
 }
 
 MainWindow::~MainWindow()
@@ -91,12 +101,7 @@ void MainWindow::addFrame(QString frameName)
 {
     // Add the new frame
     ui->frameDropdown->addItem(frameName);
-
-    // Rename all subsequent frames numerically
-    int currPos = ui->frameDropdown->currentIndex();
-    for(int i = currPos; i < ui->frameDropdown->count(); i++) {
-         ui->frameDropdown->setItemText(i, QString("Frame ") + QString::number(i));
-    }
+    ui->frameDropdown->setCurrentIndex(ui->frameDropdown->currentIndex() + 1);
 }
 
 /**
@@ -104,12 +109,11 @@ void MainWindow::addFrame(QString frameName)
  */
 void MainWindow::removeFrame()
 {
+    cout << "removeFrame called" << endl;
     // Remove the current frame
-    ui->frameDropdown->removeItem(ui->frameDropdown->currentIndex());
+    ui->frameDropdown->removeItem(ui->frameDropdown->count() - 1);
 
-    // Rename all subsequent frames numerically
-    int currPos = ui->frameDropdown->currentIndex() + 1;
-    for(int i = currPos; i < ui->frameDropdown->count(); i++) {
-        ui->frameDropdown->setItemText(i, QString("Frame ") + QString::number(i));
-    }
+    ui->frameDropdown->setCurrentIndex(ui->frameDropdown->currentIndex());
+
+
 }

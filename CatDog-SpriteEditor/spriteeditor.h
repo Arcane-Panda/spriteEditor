@@ -42,11 +42,14 @@ public slots:
     void brushMode();
     void eraserMode();
     void createNewFrame();
+    void deleteFrame();
+    void frameChanged(int index);
 
 signals:
     void updatePreview(QImage* img);
     void updateMainCanvas(QImage* img);
-    void addFrameToList(QString);
+    void addFrameToList(QString frameName);
+    void removeFrameFromList();
 };
 
 #endif // SPRITEEDITOR_H

@@ -203,6 +203,19 @@
      <string>TextLabel</string>
     </property>
    </widget>
+   <widget class="QLabel" name="border">
+    <property name="geometry">
+     <rect>
+      <x>176</x>
+      <y>100</y>
+      <width>575</width>
+      <height>575</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>TextLabel</string>
+    </property>
+   </widget>
    <zorder>fpsSlider</zorder>
    <zorder>previewCanvas</zorder>
    <zorder>animationDisplayButton</zorder>
@@ -213,6 +226,7 @@
    <zorder>onionBox</zorder>
    <zorder>canvas</zorder>
    <zorder>onionLayer</zorder>
+   <zorder>border</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">

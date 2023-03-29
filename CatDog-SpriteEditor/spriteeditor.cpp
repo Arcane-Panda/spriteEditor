@@ -33,19 +33,49 @@ void SpriteEditor::eraserMode()
     currTool = SpriteEditor::ERASER;
 }
 
+void SpriteEditor::frameChanged(int index)
+{
+    cout << "frame changed index: " << index << endl;
+    currFrame = index;
+    QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
+    emit updateMainCanvas(&scaledFrame);
+}
+
+void SpriteEditor::deleteFrame()
+{
+    cout << "deleting" << endl;
+    if ((int)frames.size() <= 1)
+    {
+        cout<<"tried to remove final frame" << endl;
+        frames[currFrame].fill(QColor(0,0,0,0));
+    } else
+    {
+        frames.erase(frames.begin() + currFrame);
+        if(currFrame != 0)
+        {
+            currFrame--;
+        }
+
+        emit removeFrameFromList();
+    }
+
+    QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
+    emit updateMainCanvas(&scaledFrame);
+
+    cout << "frames size: " << (int) frames.size() << endl;
+}
+
 void SpriteEditor::createNewFrame()
 {
 
     if (currFrame == (int) frames.size() - 1)
     {
-        cout << "Last frame in list" << endl;
         frames.push_back(QImage(32,32,QImage::Format_ARGB32));
         currFrame++;
         frames[currFrame].fill(QColor(0,0,0,0));
     }
     else
     {
-        cout << "Added frame after current" << endl;
         currFrame++;
         frames.insert(frames.begin() + currFrame, QImage(32,32,QImage::Format_ARGB32));
         frames[currFrame].fill(QColor(0,0,0,0));
@@ -53,8 +83,9 @@ void SpriteEditor::createNewFrame()
 
     QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
     emit updateMainCanvas(&scaledFrame);
-    cout << ((int) frames.size()) << endl;
-    emit addFrameToList(QString("Frame ") +  QString::number((int) frames.size() + 1));
+    emit addFrameToList(QString("Frame ") +  QString::number((int) frames.size()));
+
+    cout << "frames size: " << (int) frames.size() << endl;
 }
 
 void SpriteEditor::setColorOfPixel(QPointF mousePos)
