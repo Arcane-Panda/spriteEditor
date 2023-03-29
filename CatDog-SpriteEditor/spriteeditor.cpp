@@ -10,7 +10,7 @@ SpriteEditor::SpriteEditor()
     currTool = SpriteEditor::BRUSH;
     frames = vector<QImage>();
     frames.push_back(QImage(32,32,QImage::Format_ARGB32));
-    frames[currFrame].fill(QColor(0,0,0,0));
+    frames[currFrame].fill(QColor(255,255,255,255));
 }
 
 void SpriteEditor::save(string filename)
@@ -35,27 +35,21 @@ void SpriteEditor::eraserMode()
 
 void SpriteEditor::setColorOfPixel(QPointF mousePos)
 {
+    if (!((mousePos.x() >= 0 && mousePos.x() < 500) && (mousePos.y() >= height && mousePos.y() < 500 + height)))
+    {
+        return;
+    }
     switch (currTool)
     {
     case BRUSH:
-        // TODO Check if inside of canvas coordinates before setPixelColor
-        if ((mousePos.x() >= 0 && mousePos.x() <= 500) && (mousePos.y() >= 0 && mousePos.y() <= 500))
-        {
-            frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, currColor);
-        }
+        frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, currColor);
         break;
     case ERASER:
-        // TODO Check if inside of canvas coordinates before setPixelColor
-        if ((mousePos.x() >= 0 && mousePos.x() <= 500) && (mousePos.y() >= 0 && mousePos.y() <= 500))
-        {
-            frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, QColor(0, 0, 0, 0)); // White, but transparent
-        }
+        frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, QColor(0, 0, 0, 0)); // White, but transparent
         break;
     default:
         break;
     }
-
-    //frames[currFrame].fill(currColor);
 
     QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
     emit updateMainCanvas(&scaledFrame);
