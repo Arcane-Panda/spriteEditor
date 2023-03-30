@@ -33,6 +33,11 @@ void SpriteEditor::eraserMode()
     currTool = SpriteEditor::ERASER;
 }
 
+void SpriteEditor::mirrorMode()
+{
+    currTool = SpriteEditor::MIRROR;
+}
+
 void SpriteEditor::frameChanged(int index)
 {
     cout << "frame changed index: " << index << endl;
@@ -101,6 +106,10 @@ void SpriteEditor::setColorOfPixel(QPointF mousePos)
         break;
     case ERASER:
         frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, QColor(0, 0, 0, 0)); // White, but transparent
+        break;
+    case MIRROR:
+        frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, currColor);
+        frames[currFrame].setPixelColor((500 - mousePos.x()) * width/500, mousePos.y() * height/500 - 2, currColor);
         break;
     default:
         break;

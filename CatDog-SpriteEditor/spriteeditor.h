@@ -41,6 +41,7 @@ public slots:
     void setColorOfPixel(QPointF);
     void brushMode();
     void eraserMode();
+    void mirrorMode();
     void createNewFrame();
     void deleteFrame();
     void frameChanged(int index);

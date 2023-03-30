@@ -34,6 +34,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     // Button Connections
     connect(ui->brushButton, &QPushButton::clicked, e, &SpriteEditor::brushMode);
     connect(ui->eraserButton, &QPushButton::clicked, e, &SpriteEditor::eraserMode);
+    connect(ui->mirrorPenButton, &QPushButton::clicked, e, &SpriteEditor::mirrorMode);
     connect(ui->addFrameButton, &QPushButton::clicked, e, &SpriteEditor::createNewFrame);
     connect(ui->removeFrameButton, &QPushButton::clicked, e, &SpriteEditor::deleteFrame);
 
