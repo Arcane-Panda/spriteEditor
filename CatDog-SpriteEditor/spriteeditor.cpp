@@ -127,3 +127,13 @@ void SpriteEditor::displayCurrentFrame()
     QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
     emit updateMainCanvas(&scaledFrame);
 }
+
+void SpriteEditor::updateColor(QColor newColor)
+{
+    currColor = newColor;
+}
+
+QColor SpriteEditor::getCurrentColor()
+{
+    return currColor;
+}

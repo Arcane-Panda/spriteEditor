@@ -18,8 +18,8 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     ui->onionLayer->setAttribute(Qt::WA_TransparentForMouseEvents);
     ui->onionLayer->hide();
     ui->frameDropdown->addItem(QString("Frame 1"));
-
-
+    QString colorString = QString("background-color: %1").arg(e->getCurrentColor().name());
+    ui->colorChangeButton->setStyleSheet(colorString);
 
     QImage border(":/images/CanvasBorder.png");
     ui->border->setPixmap(QPixmap::fromImage(border));
@@ -30,6 +30,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(ui->canvas, &Canvas::canvasClicked, e, &SpriteEditor::setColorOfPixel);
     connect(e, &SpriteEditor::addFrameToList, this, &MainWindow::addFrame);
     connect(e, &SpriteEditor::removeFrameFromList, this, &MainWindow::removeFrame);
+    connect(ui->colorChangeButton, &QPushButton::clicked, this, &MainWindow::openColorDialog);
 
     // Button Connections
     connect(ui->brushButton, &QPushButton::clicked, e, &SpriteEditor::brushMode);
@@ -38,6 +39,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(ui->addFrameButton, &QPushButton::clicked, e, &SpriteEditor::createNewFrame);
     connect(ui->removeFrameButton, &QPushButton::clicked, e, &SpriteEditor::deleteFrame);
     connect(ui->duplicateFrameButton, &QPushButton::clicked, e, &SpriteEditor::duplicateFrame);
+    connect(this, &MainWindow::updateColor, e, &SpriteEditor::updateColor);
 
     // Checkbox Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
@@ -118,4 +120,15 @@ void MainWindow::removeFrame()
     ui->frameDropdown->setCurrentIndex(ui->frameDropdown->currentIndex());
 
 
+}
+
+/**
+ * @brief openColorDialog Opens the color dialog box,
+ */
+void MainWindow::openColorDialog()
+{
+    QColor newColor = QColorDialog::getColor(Qt::black, this);
+    emit updateColor(newColor);
+    QString colorString = QString("background-color: %1").arg(newColor.name());
+    ui->colorChangeButton->setStyleSheet(colorString);
 }

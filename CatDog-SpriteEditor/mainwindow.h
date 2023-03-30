@@ -11,6 +11,7 @@
 #include <string>
 #include <vector>
 #include <iostream>
+#include <QColorDialog>
 
 using std::vector;
 using std::string;
@@ -39,7 +40,7 @@ signals:
     void brushMode();
     void eraserMode();
     void mPenMode(); // Mirror pen mode
-    void changeColorButtonPressed();
+    void updateColor(QColor);
 
     // Frame functions
     void addFrameButtonPressed(); // Adds a frame AFTER the current frame
@@ -61,6 +62,7 @@ public slots:
     void addFrame(QString frameName);
     void removeFrame();
     void toggleOnionLayer(bool);
+    void openColorDialog();
 
 
 private:

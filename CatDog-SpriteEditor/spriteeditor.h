@@ -35,6 +35,9 @@ private:
     int height;
     int fps;
 
+public:
+    QColor getCurrentColor();
+
 public slots:
     void save(std::string filename);
     void load(std::string filename);
@@ -46,6 +49,7 @@ public slots:
     void deleteFrame();
     void duplicateFrame();
     void frameChanged(int index);
+    void updateColor(QColor);
 
 signals:
     void updatePreview(QImage* img);
