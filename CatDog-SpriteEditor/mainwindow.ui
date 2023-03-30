@@ -17,14 +17,23 @@
    <widget class="QSlider" name="fpsSlider">
     <property name="geometry">
      <rect>
-      <x>750</x>
+      <x>740</x>
       <y>250</y>
       <width>160</width>
       <height>16</height>
      </rect>
     </property>
+    <property name="minimum">
+     <number>1</number>
+    </property>
     <property name="maximum">
-     <number>60</number>
+     <number>30</number>
+    </property>
+    <property name="pageStep">
+     <number>5</number>
+    </property>
+    <property name="value">
+     <number>1</number>
     </property>
     <property name="orientation">
      <enum>Qt::Horizontal</enum>
@@ -52,7 +61,7 @@
    <widget class="QLabel" name="previewCanvas">
     <property name="geometry">
      <rect>
-      <x>760</x>
+      <x>750</x>
       <y>100</y>
       <width>151</width>
       <height>131</height>
@@ -66,7 +75,7 @@
     <property name="geometry">
      <rect>
       <x>750</x>
-      <y>290</y>
+      <y>310</y>
       <width>111</width>
       <height>24</height>
      </rect>
@@ -178,7 +187,7 @@
     <property name="geometry">
      <rect>
       <x>750</x>
-      <y>330</y>
+      <y>350</y>
       <width>78</width>
       <height>22</height>
      </rect>
@@ -216,7 +225,19 @@
      <string>TextLabel</string>
     </property>
    </widget>
-   <zorder>fpsSlider</zorder>
+   <widget class="QLabel" name="fpsLabel">
+    <property name="geometry">
+     <rect>
+      <x>800</x>
+      <y>270</y>
+      <width>41</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>1 fps</string>
+    </property>
+   </widget>
    <zorder>previewCanvas</zorder>
    <zorder>animationDisplayButton</zorder>
    <zorder>horizontalLayoutWidget</zorder>
@@ -227,6 +248,8 @@
    <zorder>canvas</zorder>
    <zorder>onionLayer</zorder>
    <zorder>border</zorder>
+   <zorder>fpsLabel</zorder>
+   <zorder>fpsSlider</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -234,7 +257,7 @@
      <x>0</x>
      <y>0</y>
      <width>923</width>
-     <height>24</height>
+     <height>22</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">

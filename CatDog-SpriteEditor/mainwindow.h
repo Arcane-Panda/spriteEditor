@@ -57,13 +57,12 @@ signals:
 
 public slots:
     void redrawMainCanvas(QImage* img);
-    //void redrawMainCanvas(QImage* img, QImage* onion);
     void redrawPreviewCanvas(QImage* img);
     void addFrame(QString frameName);
     void removeFrame();
     void toggleOnionLayer(bool);
     void openColorDialog();
-
+    void updateFpsLabel(int);
 
 private:
     Ui::MainWindow *ui;

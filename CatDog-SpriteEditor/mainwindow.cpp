@@ -30,7 +30,8 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(ui->canvas, &Canvas::canvasClicked, e, &SpriteEditor::setColorOfPixel);
     connect(e, &SpriteEditor::addFrameToList, this, &MainWindow::addFrame);
     connect(e, &SpriteEditor::removeFrameFromList, this, &MainWindow::removeFrame);
-    connect(ui->colorChangeButton, &QPushButton::clicked, this, &MainWindow::openColorDialog);
+    connect(this, &MainWindow::updateColor, e, &SpriteEditor::updateColor);
+    connect(e, &SpriteEditor::updatePreview, this, &MainWindow::redrawPreviewCanvas);
 
     // Button Connections
     connect(ui->brushButton, &QPushButton::clicked, e, &SpriteEditor::brushMode);
@@ -39,12 +40,13 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(ui->addFrameButton, &QPushButton::clicked, e, &SpriteEditor::createNewFrame);
     connect(ui->removeFrameButton, &QPushButton::clicked, e, &SpriteEditor::deleteFrame);
     connect(ui->duplicateFrameButton, &QPushButton::clicked, e, &SpriteEditor::duplicateFrame);
-    connect(this, &MainWindow::updateColor, e, &SpriteEditor::updateColor);
+    connect(ui->colorChangeButton, &QPushButton::clicked, this, &MainWindow::openColorDialog);
 
-    // Checkbox Connections
+    // Other UI component Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
-
     connect(ui->frameDropdown, &QComboBox::currentIndexChanged, e, &SpriteEditor::frameChanged);
+    connect(ui->fpsSlider, &QSlider::sliderMoved, e, &SpriteEditor::updateFps);
+    connect(ui->fpsSlider, &QSlider::sliderMoved, this, &MainWindow::updateFpsLabel);
 }
 
 MainWindow::~MainWindow()
@@ -62,24 +64,13 @@ void MainWindow::redrawMainCanvas(QImage* img)
 }
 
 /**
- * @brief redrawMainCanvas Draws an image on the main canvas with a background layer
- * @param img The image to be drawn
- * @param onion The background layer image to be drawn
- */
-//void MainWindow::redrawMainCanvas(QImage* img, QImage* onion)
-//{
-//    ui->canvas->setPixmap(QPixmap::fromImage(*img));
-//    // onionLayer should have a lower alpha
-//    ui->onionLayer->setPixmap(QPixmap::fromImage(*onion));
-//}
-
-/**
  * @brief redrawPreviewCanvas Draws an image in the preview window
  * @param img The image to be drawn
  */
 void MainWindow::redrawPreviewCanvas(QImage* img)
 {
-    ui->previewCanvas->setPixmap(QPixmap::fromImage(*img));
+    QImage scaledPreview = img->scaled(120,120,Qt::KeepAspectRatio);
+    ui->previewCanvas->setPixmap(QPixmap::fromImage(scaledPreview));
 }
 
 /**
@@ -131,4 +122,10 @@ void MainWindow::openColorDialog()
     emit updateColor(newColor);
     QString colorString = QString("background-color: %1").arg(newColor.name());
     ui->colorChangeButton->setStyleSheet(colorString);
+}
+
+
+void MainWindow::updateFpsLabel(int fps)
+{
+    ui->fpsLabel->setText(QString::number(fps) + QString(" fps"));
 }

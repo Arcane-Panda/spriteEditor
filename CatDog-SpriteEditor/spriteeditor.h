@@ -31,9 +31,12 @@ private:
     QColor currColor;
     enum TOOL_TYPES currTool;
     int currFrame;
+    int previewCurrFrame;
     int width;
     int height;
     int fps;
+
+    void advancePreview();
 
 public:
     QColor getCurrentColor();
@@ -50,6 +53,7 @@ public slots:
     void duplicateFrame();
     void frameChanged(int index);
     void updateColor(QColor);
+    void updateFps(int);
 
 signals:
     void updatePreview(QImage* img);

@@ -11,6 +11,8 @@ SpriteEditor::SpriteEditor()
     frames = vector<QImage>();
     frames.push_back(QImage(32,32,QImage::Format_ARGB32));
     frames[currFrame].fill(QColor(0,0,0,0));
+
+    QTimer::singleShot(1000/fps, Qt::TimerType::PreciseTimer, this, &SpriteEditor::advancePreview);
 }
 
 void SpriteEditor::save(string filename)
@@ -136,4 +138,16 @@ void SpriteEditor::updateColor(QColor newColor)
 QColor SpriteEditor::getCurrentColor()
 {
     return currColor;
+}
+
+void SpriteEditor::advancePreview()
+{
+    previewCurrFrame = (previewCurrFrame + 1) % frames.size();
+    emit updatePreview(&frames[previewCurrFrame]);
+    QTimer::singleShot(1000/fps, Qt::TimerType::PreciseTimer, this, &SpriteEditor::advancePreview);
+}
+
+void SpriteEditor::updateFps(int newFps)
+{
+    fps = newFps;
 }
