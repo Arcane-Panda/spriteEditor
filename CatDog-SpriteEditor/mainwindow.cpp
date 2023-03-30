@@ -37,6 +37,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(ui->mirrorPenButton, &QPushButton::clicked, e, &SpriteEditor::mirrorMode);
     connect(ui->addFrameButton, &QPushButton::clicked, e, &SpriteEditor::createNewFrame);
     connect(ui->removeFrameButton, &QPushButton::clicked, e, &SpriteEditor::deleteFrame);
+    connect(ui->duplicateFrameButton, &QPushButton::clicked, e, &SpriteEditor::duplicateFrame);
 
     // Checkbox Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);

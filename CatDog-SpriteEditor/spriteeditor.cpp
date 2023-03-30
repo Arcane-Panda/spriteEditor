@@ -42,8 +42,7 @@ void SpriteEditor::frameChanged(int index)
 {
     cout << "frame changed index: " << index << endl;
     currFrame = index;
-    QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
-    emit updateMainCanvas(&scaledFrame);
+    displayCurrentFrame();
 }
 
 void SpriteEditor::deleteFrame()
@@ -64,8 +63,7 @@ void SpriteEditor::deleteFrame()
         emit removeFrameFromList();
     }
 
-    QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
-    emit updateMainCanvas(&scaledFrame);
+    displayCurrentFrame();
 
     cout << "frames size: " << (int) frames.size() << endl;
 }
@@ -86,11 +84,17 @@ void SpriteEditor::createNewFrame()
         frames[currFrame].fill(QColor(0,0,0,0));
     }
 
-    QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
-    emit updateMainCanvas(&scaledFrame);
+    displayCurrentFrame();
     emit addFrameToList(QString("Frame ") +  QString::number((int) frames.size()));
 
     cout << "frames size: " << (int) frames.size() << endl;
+}
+
+void SpriteEditor::duplicateFrame()
+{
+    createNewFrame();
+    frames[currFrame] = frames[currFrame-1];
+    displayCurrentFrame();
 }
 
 void SpriteEditor::setColorOfPixel(QPointF mousePos)
@@ -115,6 +119,11 @@ void SpriteEditor::setColorOfPixel(QPointF mousePos)
         break;
     }
 
+    displayCurrentFrame();
+}
+
+void SpriteEditor::displayCurrentFrame()
+{
     QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
     emit updateMainCanvas(&scaledFrame);
 }

@@ -44,6 +44,7 @@ public slots:
     void mirrorMode();
     void createNewFrame();
     void deleteFrame();
+    void duplicateFrame();
     void frameChanged(int index);
 
 signals:
@@ -51,6 +52,9 @@ signals:
     void updateMainCanvas(QImage* img);
     void addFrameToList(QString frameName);
     void removeFrameFromList();
+
+private:
+    void displayCurrentFrame();
 };
 
 #endif // SPRITEEDITOR_H
