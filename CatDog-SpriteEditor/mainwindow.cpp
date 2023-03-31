@@ -118,7 +118,7 @@ void MainWindow::removeFrame()
  */
 void MainWindow::openColorDialog()
 {
-    QColor newColor = QColorDialog::getColor(Qt::black, this);
+    QColor newColor = QColorDialog::getColor(ui->colorChangeButton->palette().button().color(), this, QString("Choose your color:"), QColorDialog::ShowAlphaChannel);
     emit updateColor(newColor);
     QString colorString = QString("background-color: %1").arg(newColor.name());
     ui->colorChangeButton->setStyleSheet(colorString);
