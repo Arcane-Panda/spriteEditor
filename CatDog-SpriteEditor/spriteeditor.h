@@ -7,6 +7,13 @@
 #include <QTimer>
 #include <string>
 #include <iostream>
+#include <QJsonObject>
+#include <QJsonDocument>
+#include <QJsonArray>
+#include <QByteArray>
+#include <QBuffer>
+#include <QFile>
+
 using std::vector;
 using std::string;
 using std::cout;
@@ -42,8 +49,8 @@ public:
     QColor getCurrentColor();
 
 public slots:
-    void save(std::string filename);
-    void load(std::string filename);
+    void save(QString filename);
+    void load(QString filename);
     void setColorOfPixel(QPointF);
     void brushMode();
     void eraserMode();
@@ -63,6 +70,8 @@ signals:
 
 private:
     void displayCurrentFrame();
+    QJsonObject to_json_object() const;
+    static SpriteEditor from_json_object(const QJsonObject &obj);
 };
 
 #endif // SPRITEEDITOR_H

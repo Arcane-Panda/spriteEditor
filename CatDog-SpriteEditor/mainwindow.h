@@ -12,6 +12,8 @@
 #include <vector>
 #include <iostream>
 #include <QColorDialog>
+#include <QFileDialog>
+#include <QMessageBox>
 
 using std::vector;
 using std::string;
@@ -55,6 +57,10 @@ signals:
     // When the user selects a new frame from the dropdown, this signal emits which one was selected
     void changeFrame(int index);
 
+    //Saving and loading signals
+    void saveToFile(QString filename);
+    void openFromFile(QString filename);
+
 public slots:
     void redrawMainCanvas(QImage* img);
     void redrawPreviewCanvas(QImage* img);
@@ -63,6 +69,8 @@ public slots:
     void toggleOnionLayer(bool);
     void openColorDialog();
     void updateFpsLabel(int);
+    void saveFile();
+    void openFile();
 
 private:
     Ui::MainWindow *ui;

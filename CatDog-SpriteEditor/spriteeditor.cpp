@@ -15,13 +15,63 @@ SpriteEditor::SpriteEditor()
     QTimer::singleShot(1000/fps, Qt::TimerType::PreciseTimer, this, &SpriteEditor::advancePreview);
 }
 
-void SpriteEditor::save(string filename)
+void SpriteEditor::save(QString filename)
 {
+    QJsonObject spriteObject;
 
+    QJsonArray serializedFrames;
+    for(const QImage &frame : frames)
+    {
+        QByteArray frameDataArray;
+        QBuffer buffer;
+        buffer.open(QIODevice::WriteOnly);
+        frame.save(&buffer, "PNG");
+        QString frameData = QString::fromUtf8(buffer.data());
+        serializedFrames.append(frameData);;
+    }
+
+    spriteObject["width"] = width;
+    spriteObject["height"] = height;
+    spriteObject["frames"] = serializedFrames;
+
+    QJsonDocument spriteDoc(spriteObject);
+
+    QFile spriteFile(filename);
+    if (spriteFile.open(QIODevice::WriteOnly))
+    {
+       spriteFile.write(spriteDoc.toJson());
+       spriteFile.close();
+    }
+
+    cout << spriteDoc.toJson(QJsonDocument::Indented).toStdString() << endl;
 }
 
-void SpriteEditor::load(string filename)
+void SpriteEditor::load(QString filename)
 {
+    vector<QImage> loadedFrames;
+
+    QFile file(filename);
+    if(file.open(QIODevice::ReadOnly))
+    {
+        QByteArray spriteData = file.readAll();
+        QJsonDocument spriteDoc = QJsonDocument::fromJson(spriteData);
+        QJsonArray frameArray = spriteDoc["frames"].toArray();
+        for(const auto &frameValue : frameArray)
+        {
+            QImage frame;
+            QByteArray data = QByteArray::fromBase64(frameValue.toObject()["data"].toString().toUtf8());
+            frame.loadFromData(data, "PNG");
+            loadedFrames.push_back(frame);
+        }
+
+        frames = loadedFrames;
+        width = spriteDoc["width"].toInt();
+        height = spriteDoc["height"].toInt();
+
+        cout << "Width: " << width << endl;
+        cout << "Height: " << width << endl;
+        cout << spriteDoc.toJson(QJsonDocument::Indented).toStdString() << endl;
+    }
 
 }
 
@@ -151,3 +201,5 @@ void SpriteEditor::updateFps(int newFps)
 {
     fps = newFps;
 }
+
+

@@ -41,12 +41,18 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(ui->removeFrameButton, &QPushButton::clicked, e, &SpriteEditor::deleteFrame);
     connect(ui->duplicateFrameButton, &QPushButton::clicked, e, &SpriteEditor::duplicateFrame);
     connect(ui->colorChangeButton, &QPushButton::clicked, this, &MainWindow::openColorDialog);
+    connect(ui->actionSave_2, &QAction::triggered, this, &MainWindow::saveFile);
+    connect(ui->actionOpen, &QAction::triggered, this, &MainWindow::openFile);
 
     // Other UI component Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
     connect(ui->frameDropdown, &QComboBox::currentIndexChanged, e, &SpriteEditor::frameChanged);
     connect(ui->fpsSlider, &QSlider::sliderMoved, e, &SpriteEditor::updateFps);
     connect(ui->fpsSlider, &QSlider::sliderMoved, this, &MainWindow::updateFpsLabel);
+
+    //Saving and loading connections
+    connect(this, &MainWindow::saveToFile, e, &SpriteEditor::save);
+    connect(this, &MainWindow::openFromFile, e, &SpriteEditor::load);
 }
 
 MainWindow::~MainWindow()
@@ -132,3 +138,16 @@ void MainWindow::updateFpsLabel(int fps)
 {
     ui->fpsLabel->setText(QString::number(fps) + QString(" fps"));
 }
+
+void MainWindow::saveFile()
+{
+    QString fileName = QFileDialog::getSaveFileName(this, "Save File", "", "JSON Files (*.json)");
+    emit saveToFile(fileName);
+}
+
+void MainWindow::openFile()
+{
+    QString fileName = QFileDialog::getOpenFileName(this, "Open File", "",  "JSON Files (*.json)");
+    emit openFromFile(fileName);
+}
+
