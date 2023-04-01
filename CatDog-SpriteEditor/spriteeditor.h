@@ -66,6 +66,8 @@ signals:
     void updatePreview(QImage* img);
     void updateMainCanvas(QImage* img);
     void updateFrameList(int numFrames, int index);
+    void addFrameToList(QString);
+    void removeFrameFromList();
 
 private:
     void displayCurrentFrame();

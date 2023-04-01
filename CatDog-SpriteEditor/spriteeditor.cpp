@@ -113,7 +113,7 @@ void SpriteEditor::deleteFrame()
             currFrame--;
         }
 
-        emit updateFrameList(frames.size(), currFrame);
+        emit removeFrameFromList();
     }
 
 
@@ -138,7 +138,7 @@ void SpriteEditor::createNewFrame()
         frames[currFrame].fill(QColor(0,0,0,0));
     }
 
-    emit updateFrameList(frames.size(), currFrame);
+    emit addFrameToList(QString("Frame ") +  QString::number((int) frames.size()));
     displayCurrentFrame();
 
     cout << "frames size: " << (int) frames.size() << endl;

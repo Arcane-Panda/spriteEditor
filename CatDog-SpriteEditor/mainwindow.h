@@ -60,6 +60,8 @@ public slots:
     void redrawMainCanvas(QImage* img);
     void redrawPreviewCanvas(QImage* img);
     void updateFrameDropdown(int numFrames, int index);
+    void removeFrame();
+    void addFrame(QString);
     void toggleOnionLayer(bool);
     void openColorDialog();
     void updateFpsLabel(int);
