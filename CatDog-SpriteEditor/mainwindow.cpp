@@ -28,10 +28,9 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     // Other
     connect(e, &SpriteEditor::updateMainCanvas, this, &MainWindow::redrawMainCanvas);
     connect(ui->canvas, &Canvas::canvasClicked, e, &SpriteEditor::setColorOfPixel);
-    connect(e, &SpriteEditor::addFrameToList, this, &MainWindow::addFrame);
-    connect(e, &SpriteEditor::removeFrameFromList, this, &MainWindow::removeFrame);
     connect(this, &MainWindow::updateColor, e, &SpriteEditor::updateColor);
     connect(e, &SpriteEditor::updatePreview, this, &MainWindow::redrawPreviewCanvas);
+    connect(e, &SpriteEditor::updateFrameList, this, &MainWindow::updateFrameDropdown);
 
     // Button Connections
     connect(ui->brushButton, &QPushButton::clicked, e, &SpriteEditor::brushMode);
@@ -95,29 +94,15 @@ void MainWindow::toggleOnionLayer(bool enabled)
     }
 }
 
-/**
- * @brief addFrame Adds a frame to the frame dropdown
- */
-void MainWindow::addFrame(QString frameName)
+
+void MainWindow::updateFrameDropdown(int numFrames, int index)
 {
-    // Add the new frame
-    ui->frameDropdown->addItem(frameName);
-    ui->frameDropdown->setCurrentIndex(ui->frameDropdown->currentIndex() + 1);
+    ui->frameDropdown->clear();
+    for(int frame = 1; frame <= numFrames; frame++)
+        ui->frameDropdown->addItem(QString("Frame ") + QString::number(frame));
+    ui->frameDropdown->setCurrentIndex(index);
 }
 
-/**
- * @brief removeFrame Removes the current frame the user is on
- */
-void MainWindow::removeFrame()
-{
-    cout << "removeFrame called" << endl;
-    // Remove the current frame
-    ui->frameDropdown->removeItem(ui->frameDropdown->count() - 1);
-
-    ui->frameDropdown->setCurrentIndex(ui->frameDropdown->currentIndex());
-
-
-}
 
 /**
  * @brief openColorDialog Opens the color dialog box,

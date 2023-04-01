@@ -23,10 +23,10 @@ void SpriteEditor::save(QString filename)
     for(const QImage &frame : frames)
     {
         QByteArray frameDataArray;
-        QBuffer buffer;
+        QBuffer buffer(&frameDataArray);
         buffer.open(QIODevice::WriteOnly);
         frame.save(&buffer, "PNG");
-        QString frameData = QString::fromUtf8(buffer.data());
+        QString frameData = QString(frameDataArray.toBase64());
         serializedFrames.append(frameData);;
     }
 
@@ -59,7 +59,8 @@ void SpriteEditor::load(QString filename)
         for(const auto &frameValue : frameArray)
         {
             QImage frame;
-            QByteArray data = QByteArray::fromBase64(frameValue.toObject()["data"].toString().toUtf8());
+            QString frameString = frameValue.toString();
+            QByteArray data = QByteArray::fromBase64(frameString.toUtf8());
             frame.loadFromData(data, "PNG");
             loadedFrames.push_back(frame);
         }
@@ -68,9 +69,10 @@ void SpriteEditor::load(QString filename)
         width = spriteDoc["width"].toInt();
         height = spriteDoc["height"].toInt();
 
-        cout << "Width: " << width << endl;
-        cout << "Height: " << width << endl;
-        cout << spriteDoc.toJson(QJsonDocument::Indented).toStdString() << endl;
+        currFrame = 0;
+        emit updateFrameList(frames.size(), 0);
+
+        displayCurrentFrame();
     }
 
 }
@@ -112,8 +114,9 @@ void SpriteEditor::deleteFrame()
             currFrame--;
         }
 
-        emit removeFrameFromList();
+        emit updateFrameList(frames.size(), currFrame);
     }
+
 
     displayCurrentFrame();
 
@@ -122,7 +125,6 @@ void SpriteEditor::deleteFrame()
 
 void SpriteEditor::createNewFrame()
 {
-
     if (currFrame == (int) frames.size() - 1)
     {
         frames.push_back(QImage(32,32,QImage::Format_ARGB32));
@@ -136,11 +138,12 @@ void SpriteEditor::createNewFrame()
         frames[currFrame].fill(QColor(0,0,0,0));
     }
 
+    emit updateFrameList(frames.size(), currFrame);
     displayCurrentFrame();
-    emit addFrameToList(QString("Frame ") +  QString::number((int) frames.size()));
 
     cout << "frames size: " << (int) frames.size() << endl;
 }
+
 
 void SpriteEditor::duplicateFrame()
 {
