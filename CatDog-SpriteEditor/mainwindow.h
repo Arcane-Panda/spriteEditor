@@ -44,11 +44,6 @@ signals:
     void mPenMode(); // Mirror pen mode
     void updateColor(QColor);
 
-    // Frame functions
-    void addFrameButtonPressed(); // Adds a frame AFTER the current frame
-    void removeFrameButtonPressed(); // Removes the current frame
-    void dupFrameButtonPressed(); // Adds a duplicate frame AFTER the current frame
-
     // Animation preview/main window animation functions
     void speedChange(); // Change the speed of the animation (0-60 fps)
     void displayAnimMode(); // Display the animation on the main canvas instead of just the preview window

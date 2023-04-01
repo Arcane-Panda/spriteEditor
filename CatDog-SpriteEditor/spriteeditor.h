@@ -65,8 +65,6 @@ public slots:
 signals:
     void updatePreview(QImage* img);
     void updateMainCanvas(QImage* img);
-    void addFrameToList(QString frameName);
-    void removeFrameFromList();
     void updateFrameList(int numFrames, int index);
 
 private:

@@ -71,7 +71,6 @@ void SpriteEditor::load(QString filename)
 
         currFrame = 0;
         emit updateFrameList(frames.size(), 0);
-
         displayCurrentFrame();
     }
 
@@ -101,7 +100,7 @@ void SpriteEditor::frameChanged(int index)
 
 void SpriteEditor::deleteFrame()
 {
-    cout << "deleting" << endl;
+    cout << "Deleting Frame of Index " << currFrame << endl;
     if ((int)frames.size() <= 1)
     {
         cout<<"tried to remove final frame" << endl;
@@ -125,6 +124,7 @@ void SpriteEditor::deleteFrame()
 
 void SpriteEditor::createNewFrame()
 {
+    cout << "Adding Frame of Index " << currFrame + 1 << endl;
     if (currFrame == (int) frames.size() - 1)
     {
         frames.push_back(QImage(32,32,QImage::Format_ARGB32));
@@ -147,6 +147,7 @@ void SpriteEditor::createNewFrame()
 
 void SpriteEditor::duplicateFrame()
 {
+    cout << "Adding Frame of Index " << currFrame + 1 << endl;
     createNewFrame();
     frames[currFrame] = frames[currFrame-1];
     displayCurrentFrame();
