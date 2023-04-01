@@ -2,7 +2,6 @@
  * CS3505 - A7 Sprite Editor Implementation
  * 5 April 2023
  */
-//Test push
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
@@ -96,7 +95,11 @@ void MainWindow::toggleOnionLayer(bool enabled)
     }
 }
 
-
+/**
+ * @brief MainWindow::updateFrameDropdown Renames the frame dropdown elements correctly when a frame is added or removed
+ * @param numFrames The number of frames in the frames vector
+ * @param index The current frame we are on
+ */
 void MainWindow::updateFrameDropdown(int numFrames, int index)
 {
     ui->frameDropdown->clear();
@@ -144,18 +147,27 @@ void MainWindow::openColorDialog()
     }
 }
 
-
+/**
+ * @brief MainWindow::updateFpsLabel Updates the FPS number
+ * @param fps
+ */
 void MainWindow::updateFpsLabel(int fps)
 {
     ui->fpsLabel->setText(QString::number(fps) + QString(" fps"));
 }
 
+/**
+ * @brief MainWindow::saveFile Opens up the file explorer and allows the user to save a file to their system
+ */
 void MainWindow::saveFile()
 {
     QString fileName = QFileDialog::getSaveFileName(this, "Save File", "", "JSON Files (*.json)");
     emit saveToFile(fileName);
 }
 
+/**
+ * @brief MainWindow::openFile Opens up the file explorer and allows the user to open a .json file
+ */
 void MainWindow::openFile()
 {
     QString fileName = QFileDialog::getOpenFileName(this, "Open File", "",  "JSON Files (*.json)");

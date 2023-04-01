@@ -95,7 +95,9 @@ void SpriteEditor::frameChanged(int index)
 {
     cout << "frame changed index: " << index << endl;
     currFrame = index;
-    displayCurrentFrame();
+    // The index will be -1 when opening a new file, so the load() method should handle displayCurrentFrame() instead
+    if(index != -1)
+        displayCurrentFrame();
 }
 
 void SpriteEditor::deleteFrame()
