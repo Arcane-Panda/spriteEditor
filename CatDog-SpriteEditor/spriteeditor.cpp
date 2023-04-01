@@ -32,6 +32,7 @@ void SpriteEditor::save(QString filename)
 
     spriteObject["width"] = width;
     spriteObject["height"] = height;
+    spriteObject["frameCount"] = (int) frames.size();
     spriteObject["frames"] = serializedFrames;
 
     QJsonDocument spriteDoc(spriteObject);
