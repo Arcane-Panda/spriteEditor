@@ -1,7 +1,11 @@
 #include "spriteeditor.h"
 
+/**
+ * @brief SpriteEditor::SpriteEditor Constructor for a SpriteEditor object
+ */
 SpriteEditor::SpriteEditor()
 {
+    //set up initial values
     width = 32;
     height = 32;
     fps = 1;
@@ -15,11 +19,18 @@ SpriteEditor::SpriteEditor()
     QTimer::singleShot(1000/fps, Qt::TimerType::PreciseTimer, this, &SpriteEditor::advancePreview);
 }
 
+/**
+ * @brief SpriteEditor::save Saves the data of the SpriteEditor object using Json-encoded PNGs
+ * @param filename The filename to save to
+ */
 void SpriteEditor::save(QString filename)
 {
-    QJsonObject spriteObject;
+    QJsonObject spriteObject;     //to store the entire object
 
-    QJsonArray serializedFrames;
+
+    QJsonArray serializedFrames;    //to store the frames
+
+    //serialize the frames
     for(const QImage &frame : frames)
     {
         QByteArray frameDataArray;
@@ -30,13 +41,14 @@ void SpriteEditor::save(QString filename)
         serializedFrames.append(frameData);;
     }
 
+    //serialize the fields
     spriteObject["width"] = width;
     spriteObject["height"] = height;
     spriteObject["frameCount"] = (int) frames.size();
     spriteObject["frames"] = serializedFrames;
 
+    //make and write to the file
     QJsonDocument spriteDoc(spriteObject);
-
     QFile spriteFile(filename);
     if (spriteFile.open(QIODevice::WriteOnly))
     {
@@ -47,6 +59,10 @@ void SpriteEditor::save(QString filename)
     cout << spriteDoc.toJson(QJsonDocument::Indented).toStdString() << endl;
 }
 
+/**
+ * @brief SpriteEditor::load Loads an instance of a SpriteEditor object using JSON deserialization.
+ * @param filename The filename to save to
+ */
 void SpriteEditor::load(QString filename)
 {
     vector<QImage> loadedFrames;
@@ -77,38 +93,59 @@ void SpriteEditor::load(QString filename)
 
 }
 
+/**
+ * @brief SpriteEditor::brushMode For setting the current tool to brush-mode.
+ */
 void SpriteEditor::brushMode()
 {
     currTool = SpriteEditor::BRUSH;
 }
 
+/**
+ * @brief SpriteEditor::eraserMode For setting the current tool to eraser-mode.
+ */
 void SpriteEditor::eraserMode()
 {
     currTool = SpriteEditor::ERASER;
 }
 
+/**
+ * @brief SpriteEditor::mirrorMode For setting the current tool to mirror pen mode.
+ */
 void SpriteEditor::mirrorMode()
 {
     currTool = SpriteEditor::MIRROR;
 }
 
+/**
+ * @brief SpriteEditor::frameChanged Signals that the frame selected has changed, and passes in the index of the new frame that's selected.
+ * @param index
+ */
 void SpriteEditor::frameChanged(int index)
 {
     cout << "frame changed index: " << index << endl;
     currFrame = index;
+
     // The index will be -1 when opening a new file, so the load() method should handle displayCurrentFrame() instead
     if(index != -1)
         displayCurrentFrame();
 }
 
+/**
+ * @brief SpriteEditor::deleteFrame Removes the currently selected frame. If it's the first frame, then it just clears the image of it.
+ */
 void SpriteEditor::deleteFrame()
 {
     cout << "Deleting Frame of Index " << currFrame << endl;
+
+    //If it's the first frame, then just clear it.
     if ((int)frames.size() <= 1)
     {
         cout<<"tried to remove final frame" << endl;
         frames[currFrame].fill(QColor(0,0,0,0));
-    } else
+    }
+    //Or else delete this frame
+    else
     {
         frames.erase(frames.begin() + currFrame);
         if(currFrame != 0)
@@ -119,21 +156,26 @@ void SpriteEditor::deleteFrame()
         emit removeFrameFromList();
     }
 
-
+    //Display on canvas
     displayCurrentFrame();
 
     cout << "frames size: " << (int) frames.size() << endl;
 }
 
+/**
+ * @brief SpriteEditor::createNewFrame Creates a new frame after the currently selected frame.
+ */
 void SpriteEditor::createNewFrame()
 {
-    cout << "Adding Frame of Index " << currFrame + 1 << endl;
+    //If it's on the last frame, then just add another frame to the end.
     if (currFrame == (int) frames.size() - 1)
     {
         frames.push_back(QImage(32,32,QImage::Format_ARGB32));
         currFrame++;
         frames[currFrame].fill(QColor(0,0,0,0));
     }
+
+    //Or else add a frame right after the current frame
     else
     {
         currFrame++;
@@ -141,21 +183,28 @@ void SpriteEditor::createNewFrame()
         frames[currFrame].fill(QColor(0,0,0,0));
     }
 
+    //Update the frame dropdown and display
     emit addFrameToList(QString("Frame ") +  QString::number((int) frames.size()));
     displayCurrentFrame();
-
-    cout << "frames size: " << (int) frames.size() << endl;
 }
 
-
+/**
+ * @brief SpriteEditor::duplicateFrame Creates a new frame with the same image as the previously selected frame.
+ */
 void SpriteEditor::duplicateFrame()
 {
-    cout << "Adding Frame of Index " << currFrame + 1 << endl;
     createNewFrame();
+
+    //Set the image to the same as the previous image
     frames[currFrame] = frames[currFrame-1];
+
     displayCurrentFrame();
 }
 
+/**
+ * @brief SpriteEditor::setColorOfPixel Set the color of a specified pixel to a specified color
+ * @param mousePos The position of the mouse on the canvas
+ */
 void SpriteEditor::setColorOfPixel(QPointF mousePos)
 {
     if (!((mousePos.x() >= 0 && mousePos.x() < 500) && (mousePos.y() >= height && mousePos.y() < 500 + height)))
@@ -181,22 +230,36 @@ void SpriteEditor::setColorOfPixel(QPointF mousePos)
     displayCurrentFrame();
 }
 
+/**
+ * @brief SpriteEditor::displayCurrentFrame Display the currently selected frame
+ */
 void SpriteEditor::displayCurrentFrame()
 {
     QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
     emit updateMainCanvas(&scaledFrame);
 }
 
+/**
+ * @brief SpriteEditor::updateColor Update the currently selected color for drawing
+ * @param newColor
+ */
 void SpriteEditor::updateColor(QColor newColor)
 {
     currColor = newColor;
 }
 
+/**
+ * @brief SpriteEditor::getCurrentColor Get the currently selected color for drawing
+ * @return The current color
+ */
 QColor SpriteEditor::getCurrentColor()
 {
     return currColor;
 }
 
+/**
+ * @brief SpriteEditor::advancePreview Advances and displays the next frame of the preview animation
+ */
 void SpriteEditor::advancePreview()
 {
     previewCurrFrame = (previewCurrFrame + 1) % frames.size();
@@ -204,6 +267,10 @@ void SpriteEditor::advancePreview()
     QTimer::singleShot(1000/fps, Qt::TimerType::PreciseTimer, this, &SpriteEditor::advancePreview);
 }
 
+/**
+ * @brief SpriteEditor::updateFps Update the frames per second of the preview animation
+ * @param newFps
+ */
 void SpriteEditor::updateFps(int newFps)
 {
     fps = newFps;
