@@ -132,13 +132,13 @@ void MainWindow::addFrame(QString frameName)
 /**
  * @brief removeFrame Removes the current frame the user is on
  */
-void MainWindow::removeFrame()
+void MainWindow::removeFrame(int newIndex)
 {
     cout << "removeFrame called" << endl;
     // Remove the current frame
     ui->frameDropdown->removeItem(ui->frameDropdown->count() - 1);
 
-    ui->frameDropdown->setCurrentIndex(ui->frameDropdown->currentIndex());
+    ui->frameDropdown->setCurrentIndex(newIndex);
 
 
 }

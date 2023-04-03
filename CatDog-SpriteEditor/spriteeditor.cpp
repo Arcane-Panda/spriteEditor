@@ -177,7 +177,7 @@ void SpriteEditor::deleteFrame()
             currFrame--;
         }
 
-        emit removeFrameFromList();
+        emit removeFrameFromList(currFrame);
     }
 
     //Display on canvas
