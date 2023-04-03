@@ -57,6 +57,7 @@ signals:
     void openFromFile(QString filename);
 
 public slots:
+    void redrawOnion(QPixmap* imgMap);
     void redrawMainCanvas(QImage* img);
     void redrawPreviewCanvas(QImage* img);
     void updateFrameDropdown(int numFrames, int index);

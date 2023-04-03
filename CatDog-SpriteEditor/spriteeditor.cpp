@@ -127,8 +127,32 @@ void SpriteEditor::frameChanged(int index)
     currFrame = index;
 
     // The index will be -1 when opening a new file, so the load() method should handle displayCurrentFrame() instead
-    if(index != -1)
+    if (index != -1)
+    {
         displayCurrentFrame();
+    }
+
+    // If frame is 1 there is no previous frame to draw behind for the onion layer
+    if (currFrame != 0)
+    {
+        QImage scaledFrame = frames[currFrame - 1].scaled(500, 500, Qt::KeepAspectRatio);
+
+        // Opacity conversions for images found at https://stackoverflow.com/questions/43922099/modify-alpha-channel-transparency-of-a-windowless-qlabel
+        QPixmap input = QPixmap::fromImage(scaledFrame);
+        QPixmap output(input.size());
+        output.fill(Qt::transparent);
+        QPainter p(&output);
+        p.setOpacity(0.2);
+        p.drawPixmap(0, 0, input);
+        p.end();
+
+        emit updateOnion(&output);
+    }
+    else
+    {
+        QPixmap output = QPixmap::fromImage(QImage());
+        emit updateOnion(&output);
+    }
 }
 
 /**

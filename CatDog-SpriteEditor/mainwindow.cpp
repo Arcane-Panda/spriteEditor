@@ -29,6 +29,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(ui->canvas, &Canvas::canvasClicked, e, &SpriteEditor::setColorOfPixel);
     connect(this, &MainWindow::updateColor, e, &SpriteEditor::updateColor);
     connect(e, &SpriteEditor::updatePreview, this, &MainWindow::redrawPreviewCanvas);
+    connect(e, &SpriteEditor::updateOnion, this, &MainWindow::redrawOnion);
     connect(e, &SpriteEditor::updateFrameList, this, &MainWindow::updateFrameDropdown);
     connect(e, &SpriteEditor::addFrameToList, this, &MainWindow::addFrame);
     connect(e, &SpriteEditor::removeFrameFromList, this, &MainWindow::removeFrame);
@@ -70,6 +71,15 @@ void MainWindow::redrawMainCanvas(QImage* img)
 }
 
 /**
+ * @brief MainWindow::redrawOnion Updates the image of the onion frame layer label
+ * @param img The image to be drawn
+ */
+void MainWindow::redrawOnion(QPixmap* imgMap)
+{
+    ui->onionLayer->setPixmap(*imgMap);
+}
+
+/**
  * @brief redrawPreviewCanvas Draws an image in the preview window
  * @param img The image to be drawn
  */
@@ -106,6 +116,7 @@ void MainWindow::updateFrameDropdown(int numFrames, int index)
     for(int frame = 1; frame <= numFrames; frame++)
         ui->frameDropdown->addItem(QString("Frame ") + QString::number(frame));
     ui->frameDropdown->setCurrentIndex(index);
+
 }
 
 /**

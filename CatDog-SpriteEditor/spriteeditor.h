@@ -13,6 +13,7 @@
 #include <QByteArray>
 #include <QBuffer>
 #include <QFile>
+#include <QPainter>
 
 using std::vector;
 using std::string;
@@ -63,6 +64,7 @@ public slots:
     void updateFps(int);
 
 signals:
+    void updateOnion(QPixmap* imgMap);
     void updatePreview(QImage* img);
     void updateMainCanvas(QImage* img);
     void updateFrameList(int numFrames, int index);
