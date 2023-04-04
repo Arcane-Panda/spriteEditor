@@ -86,11 +86,12 @@ void SpriteEditor::load(QString filename)
         height = spriteDoc["height"].toInt();
 
         QJsonArray frameArray = spriteDoc["frames"].toArray();
+        int frameCounter = 0;
         for(const QJsonValue &frameValue : frameArray)
         {
             int y = 0;
             QImage frame(width, height, QImage::Format_ARGB32);
-            for(const QJsonValue row : frameValue.toArray())
+            for(const QJsonValue row : frameValue["frame" + QString::number(frameCounter)].toArray())
             {
                 int x = 0;
                 for(const QJsonValue col : row.toArray())
@@ -102,6 +103,8 @@ void SpriteEditor::load(QString filename)
                 }
                 y++;
             }
+
+            frameCounter++;
             loadedFrames.push_back(frame);
         }
 
