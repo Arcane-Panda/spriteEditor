@@ -1,3 +1,8 @@
+/* Alex Tokita, Andrew Hokanson, Austin Li, Jonah Thomas, and Lucas Zagal
+ * CS3505 - A7 Sprite Editor Implementation
+ * 5 April 2023
+ */
+
 #include "spriteeditor.h"
 
 /**
@@ -7,11 +12,13 @@ SpriteEditor::SpriteEditor()
 {
     //set up initial values
     fps = 1;
-    currColor= QColor(0, 0, 0, 255);
-    currTool = SpriteEditor::BRUSH;
     frames = vector<QImage>();
+    currColor= QColor(0, 0, 0, 255);
+
+    //create new sprite
     newSprite(32);
 
+    //begin the animation loop at the specified fps
     QTimer::singleShot(1000/fps, Qt::TimerType::PreciseTimer, this, &SpriteEditor::advancePreview);
 }
 
@@ -21,26 +28,31 @@ SpriteEditor::SpriteEditor()
  */
 void SpriteEditor::save(QString filename)
 {
-    QJsonObject spriteObject;     //to store the entire object
+    QJsonObject spriteObject;     //to store the entire SpriteEditor object
 
+    QJsonArray serializedFrames;    //to store the serialized frames
 
-    QJsonArray serializedFrames;
-    //serialize the frames
+    //Go through each frame in the SpriteEditor object
     for(int i = 0; i < (int) frames.size(); i++)
     {
         QJsonObject serializedFrame;
 
+        //Go through each row in the frame
         QJsonArray rows;
         for(int row = 0; row < height; row ++)
         {
-            QJsonArray colors;
+
+            //Go through each pixel in the row
+            QJsonArray pixel;
             for(int col = 0; col < width; col++)
             {
+                //Set the color of this frame using the deserialized color values
                 QColor color(frames[i].pixelColor(col, row));
-                colors.append(QJsonArray{color.red(), color.green(), color.blue(), color.alpha()});
+                pixel.append(QJsonArray{color.red(), color.green(), color.blue(), color.alpha()});
             }
-             rows.append(colors);
+             rows.append(pixel);
         }
+        //Attach a name to each frame and add it to the serialized frames QJsonArray
         serializedFrame = {{"frame" + QString::number(i), rows}};
         serializedFrames.append(serializedFrame);
     }
@@ -59,8 +71,6 @@ void SpriteEditor::save(QString filename)
        spriteFile.write(spriteDoc.toJson());
        spriteFile.close();
     }
-
-    cout << spriteDoc.toJson(QJsonDocument::Indented).toStdString() << endl;
 }
 
 /**
@@ -69,30 +79,38 @@ void SpriteEditor::save(QString filename)
  */
 void SpriteEditor::load(QString filename)
 {
-    vector<QImage> loadedFrames;
+    vector<QImage> loadedFrames;    //To hold the deseralized frames
 
+    //Read from the file
     QFile file(filename);
     if(file.open(QIODevice::ReadOnly))
     {
-
         QByteArray spriteData = file.readAll();
         QJsonDocument spriteDoc = QJsonDocument::fromJson(spriteData);
+
+        //Capture the height and width to create images of correct dimensions
         width = spriteDoc["width"].toInt();
         height = spriteDoc["height"].toInt();
 
+        //Deserialize the frames
         QJsonArray frameArray = spriteDoc["frames"].toArray();
         int frameCounter = 0;
+
+        //Deserialize each frame
         for(const QJsonValue &frameValue : frameArray)
         {
-            int y = 0;
             QImage frame(width, height, QImage::Format_ARGB32);
+
+            //Deserialize each row
+            int y = 0;
             for(const QJsonValue &row : frameValue["frame" + QString::number(frameCounter)].toArray())
             {
+                //Deserialize each pixel
                 int x = 0;
-                for(const QJsonValue col : row.toArray())
+                for(const QJsonValue pixel : row.toArray())
                 {
-                    QJsonArray colArray = col.toArray();
-                    cout << x << ", " << y << endl;
+                    //Set the corresponding pixel's color values to the deserialized color values.
+                    QJsonArray colArray = pixel.toArray();
                     frame.setPixelColor(x, y, QColor(colArray[0].toInt(), colArray[1].toInt(), colArray[2].toInt(), colArray[3].toInt()));
                     x++;
                 }
@@ -103,11 +121,14 @@ void SpriteEditor::load(QString filename)
             loadedFrames.push_back(frame);
         }
 
+        //Replace the frames with the new, deserialized frames
         frames = loadedFrames;
 
-
-        emit updateFrameList(frames.size(), 0);
+        //Set the current frame to be the first frame
         currFrame = 0;
+
+        //Update the MainWindow
+        emit updateFrameList(frames.size(), 0);
         displayCurrentFrame();
     }
 
@@ -203,8 +224,6 @@ void SpriteEditor::deleteFrame()
 
     //Display on canvas
     displayCurrentFrame();
-
-    cout << "frames size: " << (int) frames.size() << endl;
 }
 
 /**
@@ -252,10 +271,13 @@ void SpriteEditor::duplicateFrame()
  */
 void SpriteEditor::setColorOfPixel(QPointF mousePos)
 {
+    //Set boundaries for where inputs should be ignored
     if (!((mousePos.x() >= 0 && mousePos.x() < 500) && ((mousePos.y() - 40) >= 0 && (mousePos.y() - 40) < 500)))
     {
         return;
     }
+
+    //Change pixels on canvas according to mouse position, current tool, and current color
     switch (currTool)
     {
     case BRUSH:
@@ -272,6 +294,7 @@ void SpriteEditor::setColorOfPixel(QPointF mousePos)
         break;
     }
 
+    //Display the updated canvas
     displayCurrentFrame();
 }
 
@@ -321,12 +344,18 @@ void SpriteEditor::updateFps(int newFps)
     fps = newFps;
 }
 
+/**
+ * @brief SpriteEditor::newSprite Resets the SpriteEditor for creating a new sprite of a certain size
+ * @param size The side length of the square Sprite dimensions
+ */
 void SpriteEditor::newSprite(int size)
 {
+    //Clear the frames, set the size, set the current frame to the first frame, put an empty iamge as the first frame, and update MainWindow.
     frames.clear();
     height = size;
     width = size;
     currFrame = 0;
+    currTool = SpriteEditor::BRUSH;
     frames.push_back(QImage(size,size,QImage::Format_ARGB32));
     frames[currFrame].fill(QColor(0,0,0,0));
     displayCurrentFrame();

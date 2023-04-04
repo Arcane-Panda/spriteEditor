@@ -187,6 +187,9 @@ void MainWindow::openFile()
     emit openFromFile(fileName);
 }
 
+/**
+ * @brief MainWindow::openSizeDialog Opens an input dialog to set the size of the sprites
+ */
 void MainWindow::openSizeDialog()
 {
     QStringList sizeOptions;
