@@ -79,24 +79,37 @@ void SpriteEditor::load(QString filename)
     QFile file(filename);
     if(file.open(QIODevice::ReadOnly))
     {
+
         QByteArray spriteData = file.readAll();
         QJsonDocument spriteDoc = QJsonDocument::fromJson(spriteData);
+        width = spriteDoc["width"].toInt();
+        height = spriteDoc["height"].toInt();
+
         QJsonArray frameArray = spriteDoc["frames"].toArray();
-        for(const auto &frameValue : frameArray)
+        for(const QJsonValue &frameValue : frameArray)
         {
-            QImage frame;
-            QString frameString = frameValue.toString();
-            QByteArray data = QByteArray::fromBase64(frameString.toUtf8());
-            frame.loadFromData(data, "PNG");
+            int y = 0;
+            QImage frame(width, height, QImage::Format_ARGB32);
+            for(const QJsonValue row : frameValue.toArray())
+            {
+                int x = 0;
+                for(const QJsonValue col : row.toArray())
+                {
+                    QJsonArray colArray = col.toArray();
+                    cout << x << ", " << y << endl;
+                    frame.setPixelColor(x, y, QColor(colArray[0].toInt(), colArray[1].toInt(), colArray[2].toInt(), colArray[3].toInt()));
+                    x++;
+                }
+                y++;
+            }
             loadedFrames.push_back(frame);
         }
 
         frames = loadedFrames;
-        width = spriteDoc["width"].toInt();
-        height = spriteDoc["height"].toInt();
 
-        currFrame = 0;
+
         emit updateFrameList(frames.size(), 0);
+        currFrame = 0;
         displayCurrentFrame();
     }
 
@@ -136,10 +149,11 @@ void SpriteEditor::frameChanged(int index)
     currFrame = index;
 
     // The index will be -1 when opening a new file, so the load() method should handle displayCurrentFrame() instead
-    if (index != -1)
+    if (index == -1)
     {
-        displayCurrentFrame();
+        return;
     }
+    displayCurrentFrame();
 
     // If frame is 1 there is no previous frame to draw behind for the onion layer
     if (currFrame != 0)
