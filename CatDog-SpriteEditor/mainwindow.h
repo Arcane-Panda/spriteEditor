@@ -14,6 +14,7 @@
 #include <QColorDialog>
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QInputDialog>
 
 using std::vector;
 using std::string;
@@ -56,6 +57,8 @@ signals:
     void saveToFile(QString filename);
     void openFromFile(QString filename);
 
+    void sizeSelected(int);
+
 public slots:
     void redrawOnion(QPixmap* imgMap);
     void redrawMainCanvas(QImage* img);
@@ -68,6 +71,7 @@ public slots:
     void updateFpsLabel(int);
     void saveFile();
     void openFile();
+    void openSizeDialog();
 
 private:
     Ui::MainWindow *ui;

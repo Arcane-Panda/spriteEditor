@@ -6,15 +6,11 @@
 SpriteEditor::SpriteEditor()
 {
     //set up initial values
-    width = 32;
-    height = 32;
     fps = 1;
-    currFrame = 0;
     currColor= QColor(0, 0, 0, 255);
     currTool = SpriteEditor::BRUSH;
     frames = vector<QImage>();
-    frames.push_back(QImage(32,32,QImage::Format_ARGB32));
-    frames[currFrame].fill(QColor(0,0,0,0));
+    newSprite(32);
 
     QTimer::singleShot(1000/fps, Qt::TimerType::PreciseTimer, this, &SpriteEditor::advancePreview);
 }
@@ -48,7 +44,6 @@ void SpriteEditor::save(QString filename)
         serializedFrame = {{"frame" + QString::number(i), rows}};
         serializedFrames.append(serializedFrame);
     }
-
 
     //serialize the fields
     spriteObject["width"] = width;
@@ -91,7 +86,7 @@ void SpriteEditor::load(QString filename)
         {
             int y = 0;
             QImage frame(width, height, QImage::Format_ARGB32);
-            for(const QJsonValue row : frameValue["frame" + QString::number(frameCounter)].toArray())
+            for(const QJsonValue &row : frameValue["frame" + QString::number(frameCounter)].toArray())
             {
                 int x = 0;
                 for(const QJsonValue col : row.toArray())
@@ -220,7 +215,7 @@ void SpriteEditor::createNewFrame()
     //If it's on the last frame, then just add another frame to the end.
     if (currFrame == (int) frames.size() - 1)
     {
-        frames.push_back(QImage(32,32,QImage::Format_ARGB32));
+        frames.push_back(QImage(width,height,QImage::Format_ARGB32));
         currFrame++;
         frames[currFrame].fill(QColor(0,0,0,0));
     }
@@ -229,7 +224,7 @@ void SpriteEditor::createNewFrame()
     else
     {
         currFrame++;
-        frames.insert(frames.begin() + currFrame, QImage(32,32,QImage::Format_ARGB32));
+        frames.insert(frames.begin() + currFrame, QImage(width,height,QImage::Format_ARGB32));
         frames[currFrame].fill(QColor(0,0,0,0));
     }
 
@@ -257,21 +252,21 @@ void SpriteEditor::duplicateFrame()
  */
 void SpriteEditor::setColorOfPixel(QPointF mousePos)
 {
-    if (!((mousePos.x() >= 0 && mousePos.x() < 500) && (mousePos.y() >= height && mousePos.y() < 500 + height)))
+    if (!((mousePos.x() >= 0 && mousePos.x() < 500) && ((mousePos.y() - 40) >= 0 && (mousePos.y() - 40) < 500)))
     {
         return;
     }
     switch (currTool)
     {
     case BRUSH:
-        frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, currColor);
+        frames[currFrame].setPixelColor(mousePos.x() * width/500, (mousePos.y() - 40) * height/500, currColor);
         break;
     case ERASER:
-        frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, QColor(0, 0, 0, 0)); // White, but transparent
+        frames[currFrame].setPixelColor(mousePos.x() * width/500, (mousePos.y() - 40) * height/500, QColor(0, 0, 0, 0)); // White, but transparent
         break;
     case MIRROR:
-        frames[currFrame].setPixelColor(mousePos.x() * width/500, mousePos.y() * height/500 - 2, currColor);
-        frames[currFrame].setPixelColor((500 - mousePos.x()) * width/500, mousePos.y() * height/500 - 2, currColor);
+        frames[currFrame].setPixelColor(mousePos.x() * width/500, (mousePos.y() - 40) * height/500, currColor);
+        frames[currFrame].setPixelColor((500 - mousePos.x()) * width/500, (mousePos.y() - 40) * height/500, currColor);
         break;
     default:
         break;
@@ -326,4 +321,14 @@ void SpriteEditor::updateFps(int newFps)
     fps = newFps;
 }
 
-
+void SpriteEditor::newSprite(int size)
+{
+    frames.clear();
+    height = size;
+    width = size;
+    currFrame = 0;
+    frames.push_back(QImage(size,size,QImage::Format_ARGB32));
+    frames[currFrame].fill(QColor(0,0,0,0));
+    displayCurrentFrame();
+    emit updateFrameList(1,0);
+}

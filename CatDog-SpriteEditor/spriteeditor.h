@@ -62,6 +62,7 @@ public slots:
     void frameChanged(int index);
     void updateColor(QColor);
     void updateFps(int);
+    void newSprite(int);
 
 signals:
     void updateOnion(QPixmap* imgMap);

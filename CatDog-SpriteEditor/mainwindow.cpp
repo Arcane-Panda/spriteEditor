@@ -44,6 +44,8 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(ui->colorChangeButton, &QPushButton::clicked, this, &MainWindow::openColorDialog);
     connect(ui->actionSave_2, &QAction::triggered, this, &MainWindow::saveFile);
     connect(ui->actionOpen, &QAction::triggered, this, &MainWindow::openFile);
+    connect(ui->actionNew, &QAction::triggered, this, &MainWindow::openSizeDialog);
+    connect(this, &MainWindow::sizeSelected, e, &SpriteEditor::newSprite);
 
     // Other UI component Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
@@ -54,6 +56,8 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     //Saving and loading connections
     connect(this, &MainWindow::saveToFile, e, &SpriteEditor::save);
     connect(this, &MainWindow::openFromFile, e, &SpriteEditor::load);
+
+    openSizeDialog();
 }
 
 MainWindow::~MainWindow()
@@ -139,8 +143,6 @@ void MainWindow::removeFrame(int newIndex)
     ui->frameDropdown->removeItem(ui->frameDropdown->count() - 1);
 
     ui->frameDropdown->setCurrentIndex(newIndex);
-
-
 }
 
 
@@ -185,3 +187,17 @@ void MainWindow::openFile()
     emit openFromFile(fileName);
 }
 
+void MainWindow::openSizeDialog()
+{
+    QStringList sizeOptions;
+    sizeOptions << "8x8" << "16x16" << "32x32" << "64x64";
+    QString selectedSize = QInputDialog::getItem(nullptr, "Select a size", "Select the sprite size", sizeOptions);
+    if(selectedSize == "8x8")
+        emit sizeSelected(8);
+    else if (selectedSize == "16x16")
+        emit sizeSelected(16);
+    else if (selectedSize == "32x32")
+        emit sizeSelected(32);
+    else if (selectedSize == "64x64")
+        emit sizeSelected(64);
+}
