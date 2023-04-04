@@ -172,7 +172,7 @@ void MainWindow::updateFpsLabel(int fps)
  */
 void MainWindow::saveFile()
 {
-    QString fileName = QFileDialog::getSaveFileName(this, "Save File", "", "JSON Files (*.json)");
+    QString fileName = QFileDialog::getSaveFileName(this, "Save File", "", "JSON Files (*.ssp)");
     emit saveToFile(fileName);
 }
 
@@ -181,7 +181,7 @@ void MainWindow::saveFile()
  */
 void MainWindow::openFile()
 {
-    QString fileName = QFileDialog::getOpenFileName(this, "Open File", "",  "JSON Files (*.json)");
+    QString fileName = QFileDialog::getOpenFileName(this, "Open File", "",  "JSON Files (*.ssp)");
     emit openFromFile(fileName);
 }
 

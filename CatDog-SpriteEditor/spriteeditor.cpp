@@ -28,18 +28,27 @@ void SpriteEditor::save(QString filename)
     QJsonObject spriteObject;     //to store the entire object
 
 
-    QJsonArray serializedFrames;    //to store the frames
-
+    QJsonArray serializedFrames;
     //serialize the frames
-    for(const QImage &frame : frames)
+    for(int i = 0; i < (int) frames.size(); i++)
     {
-        QByteArray frameDataArray;
-        QBuffer buffer(&frameDataArray);
-        buffer.open(QIODevice::WriteOnly);
-        frame.save(&buffer, "PNG");
-        QString frameData = QString(frameDataArray.toBase64());
-        serializedFrames.append(frameData);;
+        QJsonObject serializedFrame;
+
+        QJsonArray rows;
+        for(int row = 0; row < height; row ++)
+        {
+            QJsonArray colors;
+            for(int col = 0; col < width; col++)
+            {
+                QColor color(frames[i].pixelColor(col, row));
+                colors.append(QJsonArray{color.red(), color.green(), color.blue(), color.alpha()});
+            }
+             rows.append(colors);
+        }
+        serializedFrame = {{"frame" + QString::number(i), rows}};
+        serializedFrames.append(serializedFrame);
     }
+
 
     //serialize the fields
     spriteObject["width"] = width;
