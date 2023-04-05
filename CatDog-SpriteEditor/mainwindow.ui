@@ -61,7 +61,7 @@
    <widget class="QLabel" name="previewCanvas">
     <property name="geometry">
      <rect>
-      <x>750</x>
+      <x>740</x>
       <y>100</y>
       <width>151</width>
       <height>131</height>
@@ -70,18 +70,8 @@
     <property name="text">
      <string>Animation will go here</string>
     </property>
-   </widget>
-   <widget class="QPushButton" name="animationDisplayButton">
-    <property name="geometry">
-     <rect>
-      <x>750</x>
-      <y>310</y>
-      <width>111</width>
-      <height>24</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>display animation</string>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
     </property>
    </widget>
    <widget class="QWidget" name="horizontalLayoutWidget">
@@ -186,7 +176,7 @@
    <widget class="QCheckBox" name="onionBox">
     <property name="geometry">
      <rect>
-      <x>750</x>
+      <x>770</x>
       <y>350</y>
       <width>78</width>
       <height>22</height>
@@ -238,8 +228,20 @@
      <string>1 fps</string>
     </property>
    </widget>
+   <widget class="QCheckBox" name="actualSizeCheckBox">
+    <property name="geometry">
+     <rect>
+      <x>770</x>
+      <y>290</y>
+      <width>91</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Actual Size</string>
+    </property>
+   </widget>
    <zorder>previewCanvas</zorder>
-   <zorder>animationDisplayButton</zorder>
    <zorder>horizontalLayoutWidget</zorder>
    <zorder>verticalLayoutWidget</zorder>
    <zorder>frameDropdown</zorder>
@@ -250,6 +252,7 @@
    <zorder>border</zorder>
    <zorder>fpsLabel</zorder>
    <zorder>fpsSlider</zorder>
+   <zorder>actualSizeCheckBox</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -257,7 +260,7 @@
      <x>0</x>
      <y>0</y>
      <width>923</width>
-     <height>22</height>
+     <height>24</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">

@@ -89,8 +89,15 @@ void MainWindow::redrawOnion(QPixmap* imgMap)
  */
 void MainWindow::redrawPreviewCanvas(QImage* img)
 {
-    QImage scaledPreview = img->scaled(120,120,Qt::KeepAspectRatio);
-    ui->previewCanvas->setPixmap(QPixmap::fromImage(scaledPreview));
+    QImage scaledImg;
+    if(ui->actualSizeCheckBox->isChecked())
+    {
+        scaledImg = *img;
+    } else
+    {
+        scaledImg = img->scaled(120,120,Qt::KeepAspectRatio);
+    }
+    ui->previewCanvas->setPixmap(QPixmap::fromImage(scaledImg));
 }
 
 /**
