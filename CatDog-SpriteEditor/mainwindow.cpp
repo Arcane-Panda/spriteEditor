@@ -19,6 +19,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     ui->frameDropdown->addItem(QString("Frame 1"));
     QString colorString = QString("background-color: %1").arg(e->getCurrentColor().name());
     ui->colorChangeButton->setStyleSheet(colorString);
+    brushDown();
 
     QImage borderImage(":/images/CanvasBorder.png");
     ui->border->setPixmap(QPixmap::fromImage(borderImage));
@@ -54,6 +55,9 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(ui->actionOpen, &QAction::triggered, this, &MainWindow::openFile);
     connect(ui->actionNew, &QAction::triggered, this, &MainWindow::openSizeDialog);
     connect(this, &MainWindow::sizeSelected, e, &SpriteEditor::newSprite);
+    connect(ui->brushButton, &QPushButton::clicked, this, &MainWindow::brushDown);
+    connect(ui->eraserButton, &QPushButton::clicked, this, &MainWindow::eraserDown);
+    connect(ui->mirrorPenButton, &QPushButton::clicked, this, &MainWindow::mirrorDown);
 
     // Other UI component Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
@@ -71,6 +75,31 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::brushDown()
+{
+    clearButtonDown();
+    ui->brushButton->setStyleSheet( QString("QPushButton {background-color: rgb(128,128,128);}"));
+}
+
+void MainWindow::eraserDown()
+{
+    clearButtonDown();
+    ui->eraserButton->setStyleSheet( QString("QPushButton {background-color: rgb(128,128,128);}"));
+}
+
+void MainWindow::mirrorDown()
+{
+    clearButtonDown();
+    ui->mirrorPenButton->setStyleSheet( QString("QPushButton {background-color: rgb(128,128,128);}"));
+}
+
+void MainWindow::clearButtonDown()
+{
+    ui->brushButton->setStyleSheet( QString("QPushButton {background-color: rgb(220,220,220);}"));
+    ui->eraserButton->setStyleSheet( QString("QPushButton {background-color: rgb(220,220,220);}"));
+    ui->mirrorPenButton->setStyleSheet( QString("QPushButton {background-color: rgb(220,220,220);}"));
 }
 
 /**

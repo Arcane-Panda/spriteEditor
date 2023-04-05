@@ -72,9 +72,13 @@ public slots:
     void saveFile();
     void openFile();
     void openSizeDialog();
+    void brushDown();
+    void eraserDown();
+    void mirrorDown();
 
 private:
     Ui::MainWindow *ui;
     vector<string> frames;
+    void clearButtonDown();
 };
 #endif // MAINWINDOW_H

@@ -164,7 +164,6 @@ void SpriteEditor::mirrorMode()
  */
 void SpriteEditor::frameChanged(int index)
 {
-    cout << "frame changed index: " << index << endl;
     currFrame = index;
 
     // The index will be -1 when opening a new file, so the load() method should handle displayCurrentFrame() instead
@@ -202,12 +201,9 @@ void SpriteEditor::frameChanged(int index)
  */
 void SpriteEditor::deleteFrame()
 {
-    cout << "Deleting Frame of Index " << currFrame << endl;
-
     //If it's the first frame, then just clear it.
     if ((int)frames.size() <= 1)
     {
-        cout<<"tried to remove final frame" << endl;
         frames[currFrame].fill(QColor(0,0,0,0));
     }
     //Or else delete this frame
