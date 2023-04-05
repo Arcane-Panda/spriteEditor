@@ -13,7 +13,7 @@ SpriteEditor::SpriteEditor()
     //set up initial values
     fps = 1;
     frames = vector<QImage>();
-    currColor= QColor(0, 0, 0, 255);
+    currColor= QColor(116, 175, 252, 255);
 
     //create new sprite
     newSprite(32);
