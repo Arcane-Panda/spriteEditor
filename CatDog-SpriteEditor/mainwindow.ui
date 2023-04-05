@@ -10,15 +10,42 @@
     <height>774</height>
    </rect>
   </property>
+  <property name="maximumSize">
+   <size>
+    <width>923</width>
+    <height>774</height>
+   </size>
+  </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
   <widget class="QWidget" name="centralwidget">
+   <property name="layoutDirection">
+    <enum>Qt::LeftToRight</enum>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton {
+    background-color: rgb(227,227,227);
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 8px;
+    border-color: rgb(160,160,160);
+    font:  14px;
+    padding: 6px;
+}
+QPushButton:pressed {
+    background-color: darkGray;
+    border-style: inset;
+}</string>
+   </property>
    <widget class="QSlider" name="fpsSlider">
     <property name="geometry">
      <rect>
-      <x>740</x>
-      <y>250</y>
+      <x>710</x>
+      <y>280</y>
       <width>160</width>
       <height>16</height>
      </rect>
@@ -55,20 +82,20 @@
      </rect>
     </property>
     <property name="text">
-     <string>Sprite will go here</string>
+     <string/>
     </property>
    </widget>
    <widget class="QLabel" name="previewCanvas">
     <property name="geometry">
      <rect>
-      <x>740</x>
+      <x>700</x>
       <y>100</y>
-      <width>151</width>
-      <height>131</height>
+      <width>191</width>
+      <height>171</height>
      </rect>
     </property>
     <property name="text">
-     <string>Animation will go here</string>
+     <string/>
     </property>
     <property name="alignment">
      <set>Qt::AlignCenter</set>
@@ -77,9 +104,9 @@
    <widget class="QWidget" name="horizontalLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>150</x>
-      <y>10</y>
-      <width>691</width>
+      <x>180</x>
+      <y>30</y>
+      <width>511</width>
       <height>80</height>
      </rect>
     </property>
@@ -117,10 +144,10 @@
    <widget class="QWidget" name="verticalLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>30</x>
-      <y>100</y>
-      <width>130</width>
-      <height>291</height>
+      <x>10</x>
+      <y>180</y>
+      <width>151</width>
+      <height>381</height>
      </rect>
     </property>
     <layout class="QVBoxLayout" name="verticalLayout">
@@ -145,45 +172,26 @@
        </property>
       </widget>
      </item>
+     <item>
+      <widget class="QComboBox" name="frameDropdown">
+       <property name="insertPolicy">
+        <enum>QComboBox::InsertAfterCurrent</enum>
+       </property>
+      </widget>
+     </item>
     </layout>
-   </widget>
-   <widget class="QComboBox" name="frameDropdown">
-    <property name="geometry">
-     <rect>
-      <x>30</x>
-      <y>410</y>
-      <width>111</width>
-      <height>24</height>
-     </rect>
-    </property>
-    <property name="insertPolicy">
-     <enum>QComboBox::InsertAfterCurrent</enum>
-    </property>
    </widget>
    <widget class="QLabel" name="logo">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>-20</y>
-      <width>151</width>
-      <height>131</height>
+      <x>0</x>
+      <y>0</y>
+      <width>150</width>
+      <height>150</height>
      </rect>
     </property>
     <property name="text">
      <string>CatDog Logo (TBA)</string>
-    </property>
-   </widget>
-   <widget class="QCheckBox" name="onionBox">
-    <property name="geometry">
-     <rect>
-      <x>770</x>
-      <y>350</y>
-      <width>78</width>
-      <height>22</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Onion!</string>
     </property>
    </widget>
    <widget class="QLabel" name="onionLayer">
@@ -203,6 +211,9 @@
     </property>
    </widget>
    <widget class="QLabel" name="border">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
     <property name="geometry">
      <rect>
       <x>176</x>
@@ -218,8 +229,8 @@
    <widget class="QLabel" name="fpsLabel">
     <property name="geometry">
      <rect>
-      <x>800</x>
-      <y>270</y>
+      <x>770</x>
+      <y>300</y>
       <width>41</width>
       <height>16</height>
      </rect>
@@ -228,31 +239,52 @@
      <string>1 fps</string>
     </property>
    </widget>
-   <widget class="QCheckBox" name="actualSizeCheckBox">
+   <widget class="QWidget" name="verticalLayoutWidget_2">
     <property name="geometry">
      <rect>
-      <x>770</x>
-      <y>290</y>
-      <width>91</width>
-      <height>20</height>
+      <x>710</x>
+      <y>340</y>
+      <width>160</width>
+      <height>80</height>
      </rect>
     </property>
-    <property name="text">
-     <string>Actual Size</string>
-    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_2">
+     <item>
+      <widget class="QCheckBox" name="actualSizeCheckBox">
+       <property name="font">
+        <font>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>Actual Size</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="onionBox">
+       <property name="font">
+        <font>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>Onion Frames!</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </widget>
    <zorder>previewCanvas</zorder>
    <zorder>horizontalLayoutWidget</zorder>
    <zorder>verticalLayoutWidget</zorder>
-   <zorder>frameDropdown</zorder>
    <zorder>logo</zorder>
-   <zorder>onionBox</zorder>
    <zorder>canvas</zorder>
    <zorder>onionLayer</zorder>
    <zorder>border</zorder>
    <zorder>fpsLabel</zorder>
    <zorder>fpsSlider</zorder>
-   <zorder>actualSizeCheckBox</zorder>
+   <zorder>verticalLayoutWidget_2</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -260,7 +292,7 @@
      <x>0</x>
      <y>0</y>
      <width>923</width>
-     <height>24</height>
+     <height>22</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">

@@ -20,9 +20,16 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     QString colorString = QString("background-color: %1").arg(e->getCurrentColor().name());
     ui->colorChangeButton->setStyleSheet(colorString);
 
-    QImage border(":/images/CanvasBorder.png");
-    ui->border->setPixmap(QPixmap::fromImage(border));
+    QImage borderImage(":/images/CanvasBorder.png");
+    ui->border->setPixmap(QPixmap::fromImage(borderImage));
     ui->border->setAttribute(Qt::WA_TransparentForMouseEvents);
+    ui->border->lower();
+
+    QImage logoImage(":/images/catDogLogo.png");
+    logoImage = logoImage.scaled(150,150,Qt::KeepAspectRatio);
+    ui->logo->setPixmap(QPixmap::fromImage(logoImage));
+
+    ui->brushButton->setStyleSheet(ui->brushButton->styleSheet().append("border-radius: 15px;"));
 
     // Other
     connect(e, &SpriteEditor::updateMainCanvas, this, &MainWindow::redrawMainCanvas);
