@@ -31,8 +31,6 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     logoImage = logoImage.scaled(150,150,Qt::KeepAspectRatio);
     ui->logo->setPixmap(QPixmap::fromImage(logoImage));
 
-    ui->brushButton->setStyleSheet(ui->brushButton->styleSheet().append("border-radius: 15px;"));
-
     // Other
     connect(e, &SpriteEditor::updateMainCanvas, this, &MainWindow::redrawMainCanvas);
     connect(ui->canvas, &Canvas::canvasClicked, e, &SpriteEditor::setColorOfPixel);
