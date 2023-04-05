@@ -275,6 +275,24 @@ QPushButton:pressed {
      </item>
     </layout>
    </widget>
+   <widget class="QLabel" name="changeColorContrastLabel">
+    <property name="geometry">
+     <rect>
+      <x>588</x>
+      <y>5</y>
+      <width>111</width>
+      <height>131</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>14</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; color:#ffffff;&quot;&gt;Change Color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+    </property>
+   </widget>
    <zorder>previewCanvas</zorder>
    <zorder>horizontalLayoutWidget</zorder>
    <zorder>verticalLayoutWidget</zorder>
@@ -285,6 +303,7 @@ QPushButton:pressed {
    <zorder>fpsLabel</zorder>
    <zorder>fpsSlider</zorder>
    <zorder>verticalLayoutWidget_2</zorder>
+   <zorder>changeColorContrastLabel</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -292,7 +311,7 @@ QPushButton:pressed {
      <x>0</x>
      <y>0</y>
      <width>923</width>
-     <height>22</height>
+     <height>37</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">

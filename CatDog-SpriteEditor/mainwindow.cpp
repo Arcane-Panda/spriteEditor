@@ -24,6 +24,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     ui->border->setPixmap(QPixmap::fromImage(borderImage));
     ui->border->setAttribute(Qt::WA_TransparentForMouseEvents);
     ui->border->lower();
+    ui->changeColorContrastLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
 
     QImage logoImage(":/images/catDogLogo.png");
     logoImage = logoImage.scaled(150,150,Qt::KeepAspectRatio);
