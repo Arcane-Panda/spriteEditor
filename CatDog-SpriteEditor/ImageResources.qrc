@@ -1,6 +1,6 @@
 <RCC>
     <qresource prefix="/images">
-        <file>CanvasBorder.png</file>
         <file>catDogLogo.png</file>
+        <file>CanvasBorder.png</file>
     </qresource>
 </RCC>

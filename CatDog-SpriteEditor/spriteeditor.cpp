@@ -176,7 +176,7 @@ void SpriteEditor::frameChanged(int index)
     // If frame is 1 there is no previous frame to draw behind for the onion layer
     if (currFrame != 0)
     {
-        QImage scaledFrame = frames[currFrame - 1].scaled(500, 500, Qt::KeepAspectRatio);
+        QImage scaledFrame = frames[currFrame - 1].scaled(512, 512, Qt::KeepAspectRatio);
 
         // Opacity conversions for images found at https://stackoverflow.com/questions/43922099/modify-alpha-channel-transparency-of-a-windowless-qlabel
         QPixmap input = QPixmap::fromImage(scaledFrame);
@@ -268,7 +268,7 @@ void SpriteEditor::duplicateFrame()
 void SpriteEditor::setColorOfPixel(QPointF mousePos)
 {
     //Set boundaries for where inputs should be ignored
-    if (!((mousePos.x() >= 0 && mousePos.x() < 500) && ((mousePos.y() - 40) >= 0 && (mousePos.y() - 40) < 500)))
+    if (!((mousePos.x() >= 0 && mousePos.x() < 512) && (mousePos.y() >= 0 && mousePos.y() < 512)))
     {
         return;
     }
@@ -277,14 +277,14 @@ void SpriteEditor::setColorOfPixel(QPointF mousePos)
     switch (currTool)
     {
     case BRUSH:
-        frames[currFrame].setPixelColor(mousePos.x() * width/500, (mousePos.y() - 40) * height/500, currColor);
+        frames[currFrame].setPixelColor(mousePos.x() * width/512, mousePos.y() * height/512, currColor);
         break;
     case ERASER:
-        frames[currFrame].setPixelColor(mousePos.x() * width/500, (mousePos.y() - 40) * height/500, QColor(0, 0, 0, 0)); // White, but transparent
+        frames[currFrame].setPixelColor(mousePos.x() * width/512, mousePos.y() * height/512, QColor(0, 0, 0, 0)); // White, but transparent
         break;
     case MIRROR:
-        frames[currFrame].setPixelColor(mousePos.x() * width/500, (mousePos.y() - 40) * height/500, currColor);
-        frames[currFrame].setPixelColor((500 - mousePos.x()) * width/500, (mousePos.y() - 40) * height/500, currColor);
+        frames[currFrame].setPixelColor(mousePos.x() * width/512, mousePos.y() * height/512, currColor);
+        frames[currFrame].setPixelColor((512 - mousePos.x()) * width/512, mousePos.y() * height/512, currColor);
         break;
     default:
         break;
@@ -299,7 +299,7 @@ void SpriteEditor::setColorOfPixel(QPointF mousePos)
  */
 void SpriteEditor::displayCurrentFrame()
 {
-    QImage scaledFrame = frames[currFrame].scaled(500, 500, Qt::KeepAspectRatio);
+    QImage scaledFrame = frames[currFrame].scaled(512, 512, Qt::KeepAspectRatio);
     emit updateMainCanvas(&scaledFrame);
 }
 

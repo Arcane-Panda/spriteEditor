@@ -22,7 +22,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     brushDown();
 
     QImage borderImage(":/images/CanvasBorder.png");
-    ui->border->setPixmap(QPixmap::fromImage(borderImage));
+    ui->border->setPixmap(QPixmap::fromImage(borderImage).scaled(528,528,Qt::KeepAspectRatio));
     ui->border->setAttribute(Qt::WA_TransparentForMouseEvents);
     ui->border->lower();
 

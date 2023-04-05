@@ -77,8 +77,8 @@ QPushButton:pressed {
      <rect>
       <x>180</x>
       <y>100</y>
-      <width>575</width>
-      <height>575</height>
+      <width>512</width>
+      <height>512</height>
      </rect>
     </property>
     <property name="text">
@@ -219,10 +219,10 @@ QPushButton:pressed {
     </property>
     <property name="geometry">
      <rect>
-      <x>176</x>
-      <y>100</y>
-      <width>575</width>
-      <height>575</height>
+      <x>172</x>
+      <y>92</y>
+      <width>528</width>
+      <height>528</height>
      </rect>
     </property>
     <property name="text">
@@ -295,7 +295,7 @@ QPushButton:pressed {
      <x>0</x>
      <y>0</y>
      <width>923</width>
-     <height>22</height>
+     <height>24</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
