@@ -205,8 +205,8 @@ QPushButton:pressed {
      <rect>
       <x>180</x>
       <y>100</y>
-      <width>575</width>
-      <height>575</height>
+      <width>512</width>
+      <height>512</height>
      </rect>
     </property>
     <property name="text">
