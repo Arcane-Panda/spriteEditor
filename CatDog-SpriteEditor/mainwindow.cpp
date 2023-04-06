@@ -272,6 +272,9 @@ void MainWindow::toggleCanvasPreview()
         ui->duplicateFrameButton->setDisabled(true);
         ui->removeFrameButton->setDisabled(true);
         ui->frameDropdown->setDisabled(true);
+        ui->onionBox->setCheckState(Qt::Unchecked);
+        ui->onionBox->setDisabled(true);
+        toggleOnionLayer(false);
         emit setDrawingMode(false);
     }
     else
@@ -280,6 +283,7 @@ void MainWindow::toggleCanvasPreview()
         ui->duplicateFrameButton->setEnabled(true);
         ui->removeFrameButton->setEnabled(true);
         ui->frameDropdown->setEnabled(true);
+        ui->onionBox->setDisabled(false);
         emit setDrawingMode(true);
     }
 }
