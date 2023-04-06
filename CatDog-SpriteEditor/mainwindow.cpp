@@ -54,8 +54,8 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* model)
     // Other UI component Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
     connect(ui->frameDropdown, &QComboBox::currentIndexChanged, model, &SpriteEditor::frameChanged);
-    connect(ui->fpsSlider, &QSlider::sliderMoved, model, &SpriteEditor::updateFps);
-    connect(ui->fpsSlider, &QSlider::sliderMoved, this, &MainWindow::updateFpsLabel);
+    connect(ui->fpsSlider, &QSlider::valueChanged, model, &SpriteEditor::updateFps);
+    connect(ui->fpsSlider, &QSlider::valueChanged, this, &MainWindow::updateFpsLabel);
     connect(model, &SpriteEditor::updateMainCanvas, this, &MainWindow::redrawMainCanvas);
     connect(ui->canvas, &Canvas::canvasClicked, model, &SpriteEditor::setColorOfPixel);
     connect(this, &MainWindow::updateColor, model, &SpriteEditor::updateColor);
