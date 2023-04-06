@@ -130,6 +130,7 @@ void SpriteEditor::load(QString filename)
         //Update the MainWindow
         emit updateFrameList(frames.size(), 0);
         displayCurrentFrame();
+        updateSizeLabel();
     }
 
 }
@@ -355,5 +356,31 @@ void SpriteEditor::newSprite(int size)
     frames.push_back(QImage(size,size,QImage::Format_ARGB32));
     frames[currFrame].fill(QColor(0,0,0,0));
     displayCurrentFrame();
+    updateSizeLabel();
     emit updateFrameList(1,0);
+
+}
+
+/**
+ * @brief SpriteEditor::updateSizeLabel Updates the size label based on the current size
+ */
+void SpriteEditor::updateSizeLabel()
+{
+    switch(height)
+    {
+    case 64:
+        emit newSizeLabel("64x64");
+        break;
+    case 32:
+        emit newSizeLabel("32x32");
+        break;
+    case 16:
+        emit newSizeLabel("16x16");
+        break;
+    case 8:
+        emit newSizeLabel("8x8");
+        break;
+    default:
+        emit newSizeLabel("");
+    }
 }

@@ -71,11 +71,14 @@ signals:
     void updateFrameList(int numFrames, int index);
     void addFrameToList(QString);
     void removeFrameFromList(int newIndex);
+    void newSizeLabel(QString);
+
 
 private:
     void displayCurrentFrame();
     QJsonObject to_json_object() const;
     static SpriteEditor from_json_object(const QJsonObject &obj);
+    void updateSizeLabel();
 };
 
 #endif // SPRITEEDITOR_H

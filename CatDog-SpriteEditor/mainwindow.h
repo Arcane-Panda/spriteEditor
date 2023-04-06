@@ -75,6 +75,8 @@ public slots:
     void brushDown();
     void eraserDown();
     void mirrorDown();
+    void updateSizeLabel(QString);
+
 
 private:
     Ui::MainWindow *ui;

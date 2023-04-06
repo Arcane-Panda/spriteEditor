@@ -187,8 +187,8 @@ QPushButton:pressed {
    <widget class="QLabel" name="logo">
     <property name="geometry">
      <rect>
-      <x>0</x>
-      <y>0</y>
+      <x>20</x>
+      <y>10</y>
       <width>150</width>
       <height>150</height>
      </rect>
@@ -278,6 +278,19 @@ QPushButton:pressed {
      </item>
     </layout>
    </widget>
+   <widget class="QLabel" name="sizeLabel">
+    <property name="geometry">
+     <rect>
+      <x>650</x>
+      <y>620</y>
+      <width>58</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>64x64</string>
+    </property>
+   </widget>
    <zorder>onionLayer</zorder>
    <zorder>previewCanvas</zorder>
    <zorder>horizontalLayoutWidget</zorder>
@@ -288,6 +301,7 @@ QPushButton:pressed {
    <zorder>fpsLabel</zorder>
    <zorder>fpsSlider</zorder>
    <zorder>verticalLayoutWidget_2</zorder>
+   <zorder>sizeLabel</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -295,7 +309,7 @@ QPushButton:pressed {
      <x>0</x>
      <y>0</y>
      <width>923</width>
-     <height>24</height>
+     <height>22</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">

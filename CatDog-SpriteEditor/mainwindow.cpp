@@ -39,6 +39,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(e, &SpriteEditor::updateFrameList, this, &MainWindow::updateFrameDropdown);
     connect(e, &SpriteEditor::addFrameToList, this, &MainWindow::addFrame);
     connect(e, &SpriteEditor::removeFrameFromList, this, &MainWindow::removeFrame);
+    connect(e, &SpriteEditor::newSizeLabel, this, &MainWindow::updateSizeLabel);
 
     // Button Connections
     connect(ui->brushButton, &QPushButton::clicked, e, &SpriteEditor::brushMode);
@@ -245,3 +246,13 @@ void MainWindow::openSizeDialog()
     else if (selectedSize == "64x64")
         emit sizeSelected(64);
 }
+
+/**
+ * @brief MainWindow::updateSizeLabel Sets the size label next to the canvas to a designated QString
+ * @param label The text to be displayed
+ */
+void MainWindow::updateSizeLabel(QString label)
+{
+    ui->sizeLabel->setText(label);
+}
+
