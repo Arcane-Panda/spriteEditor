@@ -61,7 +61,7 @@ void SpriteEditor::save(QString filename)
     //serialize the fields
     spriteObject["width"] = width;
     spriteObject["height"] = height;
-    spriteObject["frameCount"] = (int) frames.size();
+    spriteObject["numberOfFrames"] = (int) frames.size();
     spriteObject["frames"] = serializedFrames;
 
     //make and write to the file
