@@ -58,6 +58,7 @@ signals:
     void openFromFile(QString filename);
 
     void sizeSelected(int);
+    void setDrawingMode(bool);
 
 public slots:
     void redrawOnion(QPixmap* imgMap);
@@ -76,6 +77,7 @@ public slots:
     void eraserDown();
     void mirrorDown();
     void updateSizeLabel(QString);
+    void toggleCanvasPreview();
 
 
 private:

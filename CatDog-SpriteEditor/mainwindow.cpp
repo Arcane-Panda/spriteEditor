@@ -56,6 +56,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     connect(ui->brushButton, &QPushButton::clicked, this, &MainWindow::brushDown);
     connect(ui->eraserButton, &QPushButton::clicked, this, &MainWindow::eraserDown);
     connect(ui->mirrorPenButton, &QPushButton::clicked, this, &MainWindow::mirrorDown);
+    connect(ui->previewCanvasBox, &QCheckBox::stateChanged, this, &MainWindow::toggleCanvasPreview);
 
     // Other UI component Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
@@ -66,6 +67,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     //Saving and loading connections
     connect(this, &MainWindow::saveToFile, e, &SpriteEditor::save);
     connect(this, &MainWindow::openFromFile, e, &SpriteEditor::load);
+    connect(this, &MainWindow::setDrawingMode, e, &SpriteEditor::setDrawingMode);
 
     openSizeDialog();
 }
@@ -133,6 +135,12 @@ void MainWindow::redrawPreviewCanvas(QImage* img)
         scaledImg = img->scaled(120,120,Qt::KeepAspectRatio);
     }
     ui->previewCanvas->setPixmap(QPixmap::fromImage(scaledImg));
+
+
+    if(ui->previewCanvasBox->isChecked())
+    {
+        ui->canvas->setPixmap(QPixmap::fromImage(img->scaled(512,512, Qt::KeepAspectRatio)));
+    }
 }
 
 /**
@@ -255,4 +263,26 @@ void MainWindow::updateSizeLabel(QString label)
 {
     ui->sizeLabel->setText(label);
 }
+
+void MainWindow::toggleCanvasPreview()
+{
+    if(ui->previewCanvasBox->isChecked())
+    {
+        ui->addFrameButton->setDisabled(true);
+        ui->duplicateFrameButton->setDisabled(true);
+        ui->removeFrameButton->setDisabled(true);
+        ui->frameDropdown->setDisabled(true);
+        emit setDrawingMode(false);
+    }
+    else
+    {
+        ui->addFrameButton->setEnabled(true);
+        ui->duplicateFrameButton->setEnabled(true);
+        ui->removeFrameButton->setEnabled(true);
+        ui->frameDropdown->setEnabled(true);
+        emit setDrawingMode(true);
+    }
+}
+
+
 

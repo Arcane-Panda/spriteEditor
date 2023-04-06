@@ -248,7 +248,7 @@ QPushButton:pressed {
       <x>710</x>
       <y>340</y>
       <width>160</width>
-      <height>80</height>
+      <height>91</height>
      </rect>
     </property>
     <layout class="QVBoxLayout" name="verticalLayout_2">
@@ -260,7 +260,19 @@ QPushButton:pressed {
         </font>
        </property>
        <property name="text">
-        <string>Actual Size</string>
+        <string> Preview Actual Size</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="previewCanvasBox">
+       <property name="font">
+        <font>
+         <pointsize>12</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string> Preview On Canvas</string>
        </property>
       </widget>
      </item>
@@ -272,7 +284,7 @@ QPushButton:pressed {
         </font>
        </property>
        <property name="text">
-        <string>Onion Frames!</string>
+        <string> Onion Frames!</string>
        </property>
       </widget>
      </item>

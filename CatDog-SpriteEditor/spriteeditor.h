@@ -43,6 +43,7 @@ private:
     int width;
     int height;
     int fps;
+    bool allowDrawing;
 
     void advancePreview();
 
@@ -63,6 +64,7 @@ public slots:
     void updateColor(QColor);
     void updateFps(int);
     void newSprite(int);
+    void setDrawingMode(bool);
 
 signals:
     void updateOnion(QPixmap* imgMap);

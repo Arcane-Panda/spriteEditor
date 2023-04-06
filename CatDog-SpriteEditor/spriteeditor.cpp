@@ -14,6 +14,7 @@ SpriteEditor::SpriteEditor()
     fps = 1;
     frames = vector<QImage>();
     currColor= QColor(116, 175, 252, 255);
+    allowDrawing = true;
 
     //create new sprite
     newSprite(32);
@@ -268,6 +269,12 @@ void SpriteEditor::duplicateFrame()
  */
 void SpriteEditor::setColorOfPixel(QPointF mousePos)
 {
+    //If we're not in drawing mode, don't allow changing of pixels
+    if(!allowDrawing)
+    {
+        return;
+    }
+
     //Set boundaries for where inputs should be ignored
     if (!((mousePos.x() >= 0 && mousePos.x() < 512) && (mousePos.y() >= 0 && mousePos.y() < 512)))
     {
@@ -382,5 +389,18 @@ void SpriteEditor::updateSizeLabel()
         break;
     default:
         emit newSizeLabel("");
+    }
+}
+
+/**
+ * @brief SpriteEditor::setDrawingMode Controls whether drawing mode is on or off
+ * @param mode Whether drawing should be allowed
+ */
+void SpriteEditor::setDrawingMode(bool mode)
+{
+    allowDrawing = mode;
+    if(mode)
+    {
+        displayCurrentFrame();
     }
 }
