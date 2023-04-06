@@ -1,3 +1,10 @@
+/* Alex Tokita, Andrew Hokanson, Austin Li, Jonah Thomas, and Lucas Zagal
+ * CS3505 - A7 Sprite Editor Implementation
+ * 5 April 2023
+ *
+ * Code Style Review by: Andrew
+ */
+
 #ifndef SPRITEEDITOR_H
 #define SPRITEEDITOR_H
 
@@ -17,10 +24,6 @@
 
 using std::vector;
 using std::string;
-using std::cout;
-using std::endl;
-//TODO Remove debug includes
-
 
 class SpriteEditor : public QObject
 {
@@ -74,7 +77,6 @@ signals:
     void addFrameToList(QString);
     void removeFrameFromList(int newIndex);
     void newSizeLabel(QString);
-
 
 private:
     void displayCurrentFrame();

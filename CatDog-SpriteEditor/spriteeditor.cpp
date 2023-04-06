@@ -1,6 +1,11 @@
 /* Alex Tokita, Andrew Hokanson, Austin Li, Jonah Thomas, and Lucas Zagal
  * CS3505 - A7 Sprite Editor Implementation
  * 5 April 2023
+ *
+ * This is the model class for the SpriteEditor and it handles the backing information
+ * behind the sprite and the tools to edit it.
+ *
+ * Code Style Review by: Andrew
  */
 
 #include "spriteeditor.h"
@@ -87,28 +92,30 @@ void SpriteEditor::load(QString filename)
         QByteArray spriteData = file.readAll();
         QJsonDocument spriteDoc = QJsonDocument::fromJson(spriteData);
 
-        //Capture the height and width to create images of correct dimensions
+        // Capture the height and width to create images of correct dimensions
         width = spriteDoc["width"].toInt();
         height = spriteDoc["height"].toInt();
 
-        //Deserialize the frames
+        // Deserialize the frames
         QJsonArray frameArray = spriteDoc["frames"].toArray();
         int frameCounter = 0;
 
-        //Deserialize each frame
+        // Deserialize each frame
         for(const QJsonValue &frameValue : frameArray)
         {
             QImage frame(width, height, QImage::Format_ARGB32);
 
-            //Deserialize each row
+            // Deserialize each row
             int y = 0;
-            for(const QJsonValue &row : frameValue["frame" + QString::number(frameCounter)].toArray())
+            const QJsonArray rows = frameValue["frame" + QString::number(frameCounter)].toArray();
+            for(const QJsonValue &row : rows)
             {
-                //Deserialize each pixel
+                // Deserialize each pixel
                 int x = 0;
-                for(const QJsonValue pixel : row.toArray())
+                const QJsonArray rowPixels = row.toArray();
+                for(const QJsonValue &pixel : rowPixels)
                 {
-                    //Set the corresponding pixel's color values to the deserialized color values.
+                    // Set the corresponding pixel's color values to the deserialized color values.
                     QJsonArray colArray = pixel.toArray();
                     frame.setPixelColor(x, y, QColor(colArray[0].toInt(), colArray[1].toInt(), colArray[2].toInt(), colArray[3].toInt()));
                     x++;
@@ -120,13 +127,13 @@ void SpriteEditor::load(QString filename)
             loadedFrames.push_back(frame);
         }
 
-        //Replace the frames with the new, deserialized frames
+        // Replace the frames with the new, deserialized frames
         frames = loadedFrames;
 
-        //Set the current frame to be the first frame
+        // Set the current frame to be the first frame
         currFrame = 0;
 
-        //Update the MainWindow
+        // Update the MainWindow
         emit updateFrameList(frames.size(), 0);
         displayCurrentFrame();
         updateSizeLabel();

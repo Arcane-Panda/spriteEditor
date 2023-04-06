@@ -4,13 +4,17 @@
  *
  * This is the view class for the sprite editor and it handles all user interaction processing and display
  *
- * Code Style Review by: Lucas and Austin
+ * Code Style Review by: Lucas and Austin and Jonah
  */
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "QPixmap"
 
+/**
+ * @brief MainWindow Constructor for the main window: sets up ui,
+ * establishes connections between the given model and this view/controller.
+ */
 MainWindow::MainWindow(QWidget *parent, SpriteEditor* model)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -71,6 +75,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* model)
     connect(this, &MainWindow::openFromFile, model, &SpriteEditor::load);
     connect(this, &MainWindow::setDrawingMode, model, &SpriteEditor::setDrawingMode);
 
+    // prompt user for canvas size
     openSizeDialog();
 }
 

@@ -1,6 +1,8 @@
 /* Alex Tokita, Andrew Hokanson, Austin Li, Jonah Thomas, and Lucas Zagal
  * CS3505 - A7 Sprite Editor Implementation
  * 5 April 2023
+ *
+ * Code Style Review by: Austin and Lucas
  */
 
 #ifndef MAINWINDOW_H
@@ -78,7 +80,6 @@ public slots:
     void mirrorDown();
     void updateSizeLabel(QString);
     void toggleCanvasPreview();
-
 
 private:
     Ui::MainWindow *ui;
