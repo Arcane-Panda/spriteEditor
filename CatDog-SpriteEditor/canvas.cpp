@@ -1,6 +1,10 @@
 /* Alex Tokita, Andrew Hokanson, Austin Li, Jonah Thomas, and Lucas Zagal
  * CS3505 - A7 Sprite Editor Implementation
  * 5 April 2023
+ *
+ * This class is a subclass of QLabel, allowing us to capture mouse events for the purpose of drawing
+ *
+ * Code Style Review by: Andrew
  */
 
 #include "canvas.h"

@@ -1,13 +1,17 @@
 /* Alex Tokita, Andrew Hokanson, Austin Li, Jonah Thomas, and Lucas Zagal
  * CS3505 - A7 Sprite Editor Implementation
  * 5 April 2023
+ *
+ * This is the view class for the sprite editor and it handles all user interaction processing and display
+ *
+ * Code Style Review by: Lucas and Austin
  */
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "QPixmap"
 
-MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt the best name
+MainWindow::MainWindow(QWidget *parent, SpriteEditor* model)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , frames()
@@ -17,7 +21,7 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     ui->onionLayer->setAttribute(Qt::WA_TransparentForMouseEvents);
     ui->onionLayer->hide();
     ui->frameDropdown->addItem(QString("Frame 1"));
-    QString colorString = QString("background-color: %1").arg(e->getCurrentColor().name());
+    QString colorString = QString("background-color: %1").arg(model->getCurrentColor().name());
     ui->colorChangeButton->setStyleSheet(colorString);
     brushDown();
 
@@ -30,29 +34,18 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
     logoImage = logoImage.scaled(150,150,Qt::KeepAspectRatio);
     ui->logo->setPixmap(QPixmap::fromImage(logoImage));
 
-    // Other
-    connect(e, &SpriteEditor::updateMainCanvas, this, &MainWindow::redrawMainCanvas);
-    connect(ui->canvas, &Canvas::canvasClicked, e, &SpriteEditor::setColorOfPixel);
-    connect(this, &MainWindow::updateColor, e, &SpriteEditor::updateColor);
-    connect(e, &SpriteEditor::updatePreview, this, &MainWindow::redrawPreviewCanvas);
-    connect(e, &SpriteEditor::updateOnion, this, &MainWindow::redrawOnion);
-    connect(e, &SpriteEditor::updateFrameList, this, &MainWindow::updateFrameDropdown);
-    connect(e, &SpriteEditor::addFrameToList, this, &MainWindow::addFrame);
-    connect(e, &SpriteEditor::removeFrameFromList, this, &MainWindow::removeFrame);
-    connect(e, &SpriteEditor::newSizeLabel, this, &MainWindow::updateSizeLabel);
-
     // Button Connections
-    connect(ui->brushButton, &QPushButton::clicked, e, &SpriteEditor::brushMode);
-    connect(ui->eraserButton, &QPushButton::clicked, e, &SpriteEditor::eraserMode);
-    connect(ui->mirrorPenButton, &QPushButton::clicked, e, &SpriteEditor::mirrorMode);
-    connect(ui->addFrameButton, &QPushButton::clicked, e, &SpriteEditor::createNewFrame);
-    connect(ui->removeFrameButton, &QPushButton::clicked, e, &SpriteEditor::deleteFrame);
-    connect(ui->duplicateFrameButton, &QPushButton::clicked, e, &SpriteEditor::duplicateFrame);
+    connect(ui->brushButton, &QPushButton::clicked, model, &SpriteEditor::brushMode);
+    connect(ui->eraserButton, &QPushButton::clicked, model, &SpriteEditor::eraserMode);
+    connect(ui->mirrorPenButton, &QPushButton::clicked, model, &SpriteEditor::mirrorMode);
+    connect(ui->addFrameButton, &QPushButton::clicked, model, &SpriteEditor::createNewFrame);
+    connect(ui->removeFrameButton, &QPushButton::clicked, model, &SpriteEditor::deleteFrame);
+    connect(ui->duplicateFrameButton, &QPushButton::clicked, model, &SpriteEditor::duplicateFrame);
     connect(ui->colorChangeButton, &QPushButton::clicked, this, &MainWindow::openColorDialog);
     connect(ui->actionSave_2, &QAction::triggered, this, &MainWindow::saveFile);
     connect(ui->actionOpen, &QAction::triggered, this, &MainWindow::openFile);
     connect(ui->actionNew, &QAction::triggered, this, &MainWindow::openSizeDialog);
-    connect(this, &MainWindow::sizeSelected, e, &SpriteEditor::newSprite);
+    connect(this, &MainWindow::sizeSelected, model, &SpriteEditor::newSprite);
     connect(ui->brushButton, &QPushButton::clicked, this, &MainWindow::brushDown);
     connect(ui->eraserButton, &QPushButton::clicked, this, &MainWindow::eraserDown);
     connect(ui->mirrorPenButton, &QPushButton::clicked, this, &MainWindow::mirrorDown);
@@ -60,41 +53,66 @@ MainWindow::MainWindow(QWidget *parent, SpriteEditor* e) // TODO Maybe e isnt th
 
     // Other UI component Connections
     connect(ui->onionBox, &QCheckBox::clicked, this, &MainWindow::toggleOnionLayer);
-    connect(ui->frameDropdown, &QComboBox::currentIndexChanged, e, &SpriteEditor::frameChanged);
-    connect(ui->fpsSlider, &QSlider::sliderMoved, e, &SpriteEditor::updateFps);
+    connect(ui->frameDropdown, &QComboBox::currentIndexChanged, model, &SpriteEditor::frameChanged);
+    connect(ui->fpsSlider, &QSlider::sliderMoved, model, &SpriteEditor::updateFps);
     connect(ui->fpsSlider, &QSlider::sliderMoved, this, &MainWindow::updateFpsLabel);
+    connect(model, &SpriteEditor::updateMainCanvas, this, &MainWindow::redrawMainCanvas);
+    connect(ui->canvas, &Canvas::canvasClicked, model, &SpriteEditor::setColorOfPixel);
+    connect(this, &MainWindow::updateColor, model, &SpriteEditor::updateColor);
+    connect(model, &SpriteEditor::updatePreview, this, &MainWindow::redrawPreviewCanvas);
+    connect(model, &SpriteEditor::updateOnion, this, &MainWindow::redrawOnion);
+    connect(model, &SpriteEditor::updateFrameList, this, &MainWindow::updateFrameDropdown);
+    connect(model, &SpriteEditor::addFrameToList, this, &MainWindow::addFrame);
+    connect(model, &SpriteEditor::removeFrameFromList, this, &MainWindow::removeFrame);
+    connect(model, &SpriteEditor::newSizeLabel, this, &MainWindow::updateSizeLabel);
 
     //Saving and loading connections
-    connect(this, &MainWindow::saveToFile, e, &SpriteEditor::save);
-    connect(this, &MainWindow::openFromFile, e, &SpriteEditor::load);
-    connect(this, &MainWindow::setDrawingMode, e, &SpriteEditor::setDrawingMode);
+    connect(this, &MainWindow::saveToFile, model, &SpriteEditor::save);
+    connect(this, &MainWindow::openFromFile, model, &SpriteEditor::load);
+    connect(this, &MainWindow::setDrawingMode, model, &SpriteEditor::setDrawingMode);
 
     openSizeDialog();
 }
 
+/**
+ * @brief ~MainWindow Destructor
+ */
 MainWindow::~MainWindow()
 {
     delete ui;
 }
 
+/**
+ * @brief brushDown Darkens the "Brush" button to signify that it is selected
+ */
 void MainWindow::brushDown()
 {
     clearButtonDown();
     ui->brushButton->setStyleSheet( QString("QPushButton {background-color: rgb(128,128,128);}"));
 }
 
+
+/**
+ * @brief eraserDown Darkens the "Eraser" button to signify that it is selected
+ */
 void MainWindow::eraserDown()
 {
     clearButtonDown();
     ui->eraserButton->setStyleSheet( QString("QPushButton {background-color: rgb(128,128,128);}"));
 }
 
+/**
+ * @brief mirrorDown Darkens the "Mirror Pen" button to signify that it is selected
+ */
 void MainWindow::mirrorDown()
 {
     clearButtonDown();
     ui->mirrorPenButton->setStyleSheet( QString("QPushButton {background-color: rgb(128,128,128);}"));
 }
 
+/**
+ * @brief clearButtonDown Unclears all 3 tool buttons
+ */
 void MainWindow::clearButtonDown()
 {
     ui->brushButton->setStyleSheet( QString("QPushButton {background-color: rgb(220,220,220);}"));
@@ -135,7 +153,6 @@ void MainWindow::redrawPreviewCanvas(QImage* img)
         scaledImg = img->scaled(120,120,Qt::KeepAspectRatio);
     }
     ui->previewCanvas->setPixmap(QPixmap::fromImage(scaledImg));
-
 
     if(ui->previewCanvasBox->isChecked())
     {
@@ -188,7 +205,6 @@ void MainWindow::addFrame(QString frameName)
  */
 void MainWindow::removeFrame(int newIndex)
 {
-    cout << "removeFrame called" << endl;
     // Remove the current frame
     ui->frameDropdown->removeItem(ui->frameDropdown->count() - 1);
 
@@ -264,10 +280,15 @@ void MainWindow::updateSizeLabel(QString label)
     ui->sizeLabel->setText(label);
 }
 
+/**
+ * @brief toggleCanvasPreview Toggles displaying the animation on the large drawing canvas
+ */
 void MainWindow::toggleCanvasPreview()
 {
+
     if(ui->previewCanvasBox->isChecked())
     {
+        //Disables all the ui for drawing/modifying frames
         ui->addFrameButton->setDisabled(true);
         ui->duplicateFrameButton->setDisabled(true);
         ui->removeFrameButton->setDisabled(true);
@@ -279,6 +300,7 @@ void MainWindow::toggleCanvasPreview()
     }
     else
     {
+        //reenables all the ui for drawing/modifying frames
         ui->addFrameButton->setEnabled(true);
         ui->duplicateFrameButton->setEnabled(true);
         ui->removeFrameButton->setEnabled(true);

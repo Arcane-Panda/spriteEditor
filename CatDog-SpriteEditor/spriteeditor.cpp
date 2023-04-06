@@ -30,7 +30,6 @@ SpriteEditor::SpriteEditor()
 void SpriteEditor::save(QString filename)
 {
     QJsonObject spriteObject;     //to store the entire SpriteEditor object
-
     QJsonArray serializedFrames;    //to store the serialized frames
 
     //Go through each frame in the SpriteEditor object
@@ -42,7 +41,6 @@ void SpriteEditor::save(QString filename)
         QJsonArray rows;
         for(int row = 0; row < height; row ++)
         {
-
             //Go through each pixel in the row
             QJsonArray pixel;
             for(int col = 0; col < width; col++)
@@ -365,7 +363,6 @@ void SpriteEditor::newSprite(int size)
     displayCurrentFrame();
     updateSizeLabel();
     emit updateFrameList(1,0);
-
 }
 
 /**
